@@ -836,6 +836,10 @@ data:
     SERVICE_ACCOUNT = "/var/run/secrets/kubernetes.io/serviceaccount"
     TIMEOUT = 20
 
+    # A check that cannot be reported fails the reporter only this many passes running.
+    # In memory: a restart only delays a real failure by as many passes.
+    FAIL_AFTER = 3
+
 
     def log(message):
         print(message, flush=True)
@@ -1151,7 +1155,9 @@ data:
 
         @staticmethod
         def ping(state, ok, message):
-            url = state["ping_url"] if ok else state["ping_url"] + "/fail"
+            """ok None is /log: recorded on the check, its status left alone."""
+            suffix = "/log" if ok is None else "" if ok else "/fail"
+            url = state["ping_url"] + suffix
             request("POST", url, body=message)
 
 
@@ -1193,7 +1199,8 @@ data:
         raise ValueError(f"unknown source kind {kind!r}")
 
 
-    def run_once(config):
+    def run_once(config, streaks):
+        """One pass. `streaks` counts each slug's failed passes in a row, across passes."""
         api_key = secret("healthchecks-api-key")
         if api_key is None:
             raise RuntimeError(
@@ -1204,7 +1211,7 @@ data:
 
         healthchecks = Healthchecks(config["healthchecksUrl"], api_key)
         kube = Kube()
-        problems = []
+        problems = {}
 
         for check in config["checks"]:
             slug = check["slug"]
@@ -1217,16 +1224,31 @@ data:
                     healthchecks.ping(state, ok, message)
                     log(f"{slug}: {'success' if ok else 'FAIL'} — {message}")
             except Exception as error:  # one broken check must not silence the rest
-                problems.append(f"{slug}: {error}")
+                problems[slug] = str(error)
                 log(f"{slug}: could not be reported: {error}")
 
+        persistent = count_streaks(streaks, problems)
+        lines = [f"{slug}: {error}" for slug, error in problems.items()]
         own = config["self"]
         state = healthchecks.upsert(own)
-        if problems:
-            Healthchecks.ping(state, False, "Some checks could not be reported:\n" + "\n".join(problems))
+        if persistent:
+            Healthchecks.ping(state, False, "Some checks could not be reported:\n" + "\n".join(lines))
+        elif problems:
+            # A store or Healthchecks timing out once is retried next pass; /log keeps it visible.
+            Healthchecks.ping(state, None, f"Retried next pass ({FAIL_AFTER} in a row fail):\n" + "\n".join(lines))
         else:
             Healthchecks.ping(state, True, f"Reported {len(config['checks'])} checks.")
-        return problems
+        return persistent
+
+
+    def count_streaks(streaks, problems):
+        """Updates `streaks` from this pass's problems; the slugs failing FAIL_AFTER passes running."""
+        for slug in list(streaks):
+            if slug not in problems:
+                del streaks[slug]
+        for slug in problems:
+            streaks[slug] = streaks.get(slug, 0) + 1
+        return [slug for slug, count in streaks.items() if count >= FAIL_AFTER]
 
 
     def ping_external(ok, message):
@@ -1250,15 +1272,17 @@ data:
         with open(CONFIG_PATH) as handle:
             config = json.load(handle)
         log(f"watching {len(config['checks'])} checks every {INTERVAL}s")
+        streaks = {}
 
         while True:
             started = time.monotonic()
             try:
-                problems = run_once(config)
+                problems = run_once(config, streaks)
                 outcome = (not problems, f"{len(problems)} checks could not be reported.")
             except Exception as error:
                 log(f"pass failed: {error}")
-                outcome = (False, str(error))
+                streaks["pass"] = streaks.get("pass", 0) + 1
+                outcome = (streaks["pass"] < FAIL_AFTER, str(error))
             ping_external(*outcome)
             time.sleep(max(0, INTERVAL - (time.monotonic() - started)))
 
