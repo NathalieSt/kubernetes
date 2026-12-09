@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: homepage
-    app.kubernetes.io/version: v2.4.0
+    app.kubernetes.io/version: v2.8.0
   name: homepage
 spec:
   replicas: 1
@@ -17,7 +17,7 @@ spec:
         homelab/homepage-config-hash: 134432dbbda4e5b0
       labels:
         app.kubernetes.io/name: homepage
-        app.kubernetes.io/version: v2.4.0
+        app.kubernetes.io/version: v2.8.0
     spec:
       initContainers:
       - command:
@@ -25,7 +25,7 @@ spec:
         - -a
         - /app/.next/.
         - /next/
-        image: ghcr.io/gethomepage/homepage:v2.4.0@sha256:643bd0be730d40f69d58028a55d1a896739333e8815786df42bc97f109ecbe61
+        image: ghcr.io/gethomepage/homepage:v2.8.0@sha256:019d8f063a7299e7c1c51ee4a70b692291809af3244894fbec2c2ac7d1f71b18
         name: copy-next
         volumeMounts:
         - mountPath: /next
@@ -46,7 +46,7 @@ spec:
       serviceAccountName: homepage
       enableServiceLinks: false
       containers:
-      - image: ghcr.io/gethomepage/homepage:v2.4.0@sha256:643bd0be730d40f69d58028a55d1a896739333e8815786df42bc97f109ecbe61
+      - image: ghcr.io/gethomepage/homepage:v2.8.0@sha256:019d8f063a7299e7c1c51ee4a70b692291809af3244894fbec2c2ac7d1f71b18
         name: homepage
         ports:
         - containerPort: 3000

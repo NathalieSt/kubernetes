@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: ntfy
-    app.kubernetes.io/version: v2.37.2
+    app.kubernetes.io/version: v2.38.1
   name: ntfy
 spec:
   selector:

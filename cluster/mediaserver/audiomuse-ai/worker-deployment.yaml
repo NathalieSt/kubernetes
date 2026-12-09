@@ -4,7 +4,7 @@ kind: DaemonSet
 metadata:
   labels:
     app.kubernetes.io/name: audiomuse-ai-worker
-    app.kubernetes.io/version: 3.7.0
+    app.kubernetes.io/version: 3.7.3
   name: audiomuse-ai-worker
 spec:
   selector:
@@ -14,7 +14,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: audiomuse-ai-worker
-        app.kubernetes.io/version: 3.7.0
+        app.kubernetes.io/version: 3.7.3
     spec:
       affinity:
         nodeAffinity:
@@ -36,7 +36,7 @@ spec:
         - svc.cluster.local
         - cluster.local
       containers:
-      - image: ghcr.io/neptunehub/audiomuse-ai:3.7.0@sha256:38ac3c2cdb1a82e89c1bd405e5865e2efe5ad924a53b8373f5989f964a7de110
+      - image: ghcr.io/neptunehub/audiomuse-ai:3.7.3@sha256:1713eb30cc0d53c17566d6367ddf4c8c35f8503d21c84c820e89b06c1d2e5cf3
         name: audiomuse-ai-worker
         ports:
         - containerPort: 8000

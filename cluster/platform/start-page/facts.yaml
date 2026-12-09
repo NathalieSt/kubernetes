@@ -455,7 +455,7 @@ data:
           "url": "https://jellyfin.netbird.nathalie-stiefsohn.eu",
           "entry": "own",
           "sleeps": true,
-          "wakes": "07:00 to 01:00",
+          "wakes": "when asked for",
           "sendsBackup": false,
           "usesCistern": false
         },

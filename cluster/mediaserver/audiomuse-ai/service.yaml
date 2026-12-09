@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: audiomuse-ai-flask
-    app.kubernetes.io/version: 3.7.0
+    app.kubernetes.io/version: 3.7.3
   name: audiomuse-ai
 spec:
   selector:

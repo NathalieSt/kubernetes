@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: tandoor
-    app.kubernetes.io/version: 2.7.2
+    app.kubernetes.io/version: 2.7.6
   name: tandoor
 spec:
   replicas: 1
@@ -15,7 +15,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: tandoor
-        app.kubernetes.io/version: 2.7.2
+        app.kubernetes.io/version: 2.7.6
     spec:
       initContainers:
       - command:
@@ -25,7 +25,7 @@ spec:
         - /halcyon-out
         - /halcyon/halcyon.css
         - main-*.css
-        image: vabene1111/recipes:2.7.2@sha256:1b6d43c3c0f5d2888aa564d9daf29883212b79ad496f59f3c684c099eb1a57b9
+        image: vabene1111/recipes:2.7.6@sha256:6c467bf484044a0305ff39bed5badb48b58bb963d4276fc248e101921151895b
         name: halcyon
         volumeMounts:
         - mountPath: /halcyon
@@ -45,7 +45,7 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: vabene1111/recipes:2.7.2@sha256:1b6d43c3c0f5d2888aa564d9daf29883212b79ad496f59f3c684c099eb1a57b9
+      - image: vabene1111/recipes:2.7.6@sha256:6c467bf484044a0305ff39bed5badb48b58bb963d4276fc248e101921151895b
         name: tandoor
         ports:
         - containerPort: 8080

@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: roundcube
-    app.kubernetes.io/version: 1.7.5-apache-nonroot
+    app.kubernetes.io/version: 1.7.6-apache-nonroot
   name: roundcube
 spec:
   replicas: 1
@@ -17,7 +17,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: roundcube
-        app.kubernetes.io/version: 1.7.5-apache-nonroot
+        app.kubernetes.io/version: 1.7.6-apache-nonroot
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
@@ -36,7 +36,7 @@ spec:
         - /halcyon/roundcube-skin-sources.sh
         - /halcyon-skin
         - /halcyon/_variables.less
-        image: roundcube/roundcubemail:1.7.5-apache-nonroot@sha256:b0a0ed861d6786fad93ee33757470da605d4a39a4ff9081cdd4529e0196deaf9
+        image: roundcube/roundcubemail:1.7.6-apache-nonroot@sha256:9e5c13055511b390688006533619f5709f11396b4598f90badcdc2b1be4a2a02
         name: halcyon-skin-sources
         volumeMounts:
         - mountPath: /halcyon
@@ -76,7 +76,7 @@ spec:
           runAsNonRoot: true
       automountServiceAccountToken: false
       containers:
-      - image: roundcube/roundcubemail:1.7.5-apache-nonroot@sha256:b0a0ed861d6786fad93ee33757470da605d4a39a4ff9081cdd4529e0196deaf9
+      - image: roundcube/roundcubemail:1.7.6-apache-nonroot@sha256:9e5c13055511b390688006533619f5709f11396b4598f90badcdc2b1be4a2a02
         name: roundcube
         ports:
         - containerPort: 8000
