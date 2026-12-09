@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: ntfy
-    app.kubernetes.io/version: v2.37.2
+    app.kubernetes.io/version: v2.38.1
   name: ntfy
 spec:
   replicas: 1
@@ -17,7 +17,7 @@ spec:
         homelab/ntfy-start-hash: e41d9ae337927db1
       labels:
         app.kubernetes.io/name: ntfy
-        app.kubernetes.io/version: v2.37.2
+        app.kubernetes.io/version: v2.38.1
     spec:
       initContainers:
       - command:
@@ -220,7 +220,7 @@ spec:
       - command:
         - /bin/sh
         - /scripts/ntfy-start.sh
-        image: binwiederhier/ntfy:v2.37.2@sha256:1875ddcf815c8a3c981d6d78c67a93452d0abba79b1ab9520b1f5f5238902bd7
+        image: binwiederhier/ntfy:v2.38.1@sha256:038da2be5e668fee6d36a62884eea48975e1b71c29a56964e5298c1b9165a573
         name: ntfy
         ports:
         - containerPort: 8080

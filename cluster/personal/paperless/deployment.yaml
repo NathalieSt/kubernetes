@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: paperless
-    app.kubernetes.io/version: 3.4.2
+    app.kubernetes.io/version: 3.5.1
   name: paperless
 spec:
   replicas: 1
@@ -17,7 +17,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: paperless
-        app.kubernetes.io/version: 3.4.2
+        app.kubernetes.io/version: 3.5.1
     spec:
       initContainers:
       - command:
@@ -40,7 +40,7 @@ spec:
         - /halcyon-out
         - /halcyon/halcyon.css
         - "*/styles.css"
-        image: ghcr.io/paperless-ngx/paperless-ngx:3.4.2@sha256:d704e84f88300eb6ab001ab15720a2330ff99169cf9f94d6b8fcc44b63a84c84
+        image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1@sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9
         name: halcyon
         volumeMounts:
         - mountPath: /halcyon
@@ -99,7 +99,7 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: ghcr.io/paperless-ngx/paperless-ngx:3.4.2@sha256:d704e84f88300eb6ab001ab15720a2330ff99169cf9f94d6b8fcc44b63a84c84
+      - image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1@sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9
         name: paperless
         ports:
         - containerPort: 8000

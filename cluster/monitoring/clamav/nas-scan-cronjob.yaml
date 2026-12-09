@@ -4,7 +4,7 @@ kind: CronJob
 metadata:
   labels:
     app.kubernetes.io/name: clamav-scan-nas
-    app.kubernetes.io/version: 1.5.4-debian13-slim
+    app.kubernetes.io/version: 1.5.5-debian13-slim
   name: clamav-scan-nas
 spec:
   schedule: 0 3 * * 0
@@ -21,7 +21,7 @@ spec:
         metadata:
           labels:
             app.kubernetes.io/name: clamav-scan-nas
-            app.kubernetes.io/version: 1.5.4-debian13-slim
+            app.kubernetes.io/version: 1.5.5-debian13-slim
         spec:
           automountServiceAccountToken: false
           enableServiceLinks: false
@@ -32,7 +32,7 @@ spec:
             - /scan/nas
             command:
             - sh
-            image: clamav/clamav:1.5.4-debian13-slim@sha256:c21aa18cc0a358678255a3dfb343a4555b58f71b97d7b869df8fdf7ea0a5b4b1
+            image: clamav/clamav:1.5.5-debian13-slim@sha256:cb2b6fa0bf480a3c243117204b751f062c5350569d088dc269ebeef6b4331823
             name: clamav-scan-nas
             volumeMounts:
             - mountPath: /etc/clamav-client

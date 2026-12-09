@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: stirling-pdf
-    app.kubernetes.io/version: 3.2.2
+    app.kubernetes.io/version: 3.5.0
   name: stirling-pdf
 spec:
   selector:

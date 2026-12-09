@@ -4,7 +4,7 @@ kind: DaemonSet
 metadata:
   labels:
     app.kubernetes.io/name: vector
-    app.kubernetes.io/version: 0.61.0-alpine
+    app.kubernetes.io/version: 0.62.0-alpine
   name: vector
 spec:
   selector:
@@ -16,7 +16,7 @@ spec:
         homelab/vector-config-hash: e85c8997e65de1d4
       labels:
         app.kubernetes.io/name: vector
-        app.kubernetes.io/version: 0.61.0-alpine
+        app.kubernetes.io/version: 0.62.0-alpine
     spec:
       serviceAccountName: vector
       dnsPolicy: ClusterFirst
@@ -24,7 +24,7 @@ spec:
       - args:
         - --config-dir
         - /etc/vector/
-        image: timberio/vector:0.61.0-alpine@sha256:3bb7ed5152910ed51729e256937b1d8a4bf67ff624e9d565e8e5877bffd015c7
+        image: timberio/vector:0.62.0-alpine@sha256:149c77c09aabf16a3aa543abf9cea2e2152c1d9a7d4a45669fe7ad05f4ed8b27
         name: vector
         ports:
         - containerPort: 9090
