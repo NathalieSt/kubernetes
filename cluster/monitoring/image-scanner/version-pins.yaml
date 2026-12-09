@@ -1121,7 +1121,7 @@ data:
           "key": "homelab-docs",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/homelab-docs",
-          "version": "7cc933b@sha256:a1659a701a9efcbcbd421d95c2d82abf6bebae26d2d647aaf05f4510b1f88450",
+          "version": "4b6c7b5@sha256:946edcf83a3c6aafbd78864e2b7cbf7cf59f49da9924bac02da7233f9c39704e",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
@@ -1143,7 +1143,7 @@ data:
           "key": "host-management",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/host-management",
-          "version": "bf6dc6c@sha256:c00c89aba1b293b333b65e1442b4705b936eb13b624bb7871bd07ad4c1883579",
+          "version": "a074e07@sha256:c00c89aba1b293b333b65e1442b4705b936eb13b624bb7871bd07ad4c1883579",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
