@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: host-management
-    app.kubernetes.io/version: bf6dc6c
+    app.kubernetes.io/version: a074e07
   name: host-management
 spec:
   replicas: 1
@@ -19,7 +19,7 @@ spec:
         checksum/config: 0a578b8db7c80252
       labels:
         app.kubernetes.io/name: host-management
-        app.kubernetes.io/version: bf6dc6c
+        app.kubernetes.io/version: a074e07
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
@@ -48,7 +48,7 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/host-management:bf6dc6c@sha256:c00c89aba1b293b333b65e1442b4705b936eb13b624bb7871bd07ad4c1883579
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/host-management:a074e07@sha256:c00c89aba1b293b333b65e1442b4705b936eb13b624bb7871bd07ad4c1883579
         name: host-management
         ports:
         - containerPort: 8080
@@ -237,6 +237,18 @@ spec:
             path: netbird.sls
           - key: ntp.sls
             path: ntp.sls
+          - key: pq__netbird-pq.py
+            path: pq/netbird-pq.py
+          - key: pq__netbird_cli.py
+            path: pq/netbird_cli.py
+          - key: pq__off.sls
+            path: pq/off.sls
+          - key: pq__permissive.sls
+            path: pq/permissive.sls
+          - key: pq__strict.sls
+            path: pq/strict.sls
+          - key: pq__trial.jinja
+            path: pq/trial.jinja
           - key: rescue__earlyoom.sls
             path: rescue/earlyoom.sls
           - key: rescue__init.sls
@@ -249,18 +261,6 @@ spec:
             path: rescue/reserve.sls
           - key: rescue__watchdog.sls
             path: rescue/watchdog.sls
-          - key: rosenpass__netbird-rosenpass.py
-            path: rosenpass/netbird-rosenpass.py
-          - key: rosenpass__netbird_cli.py
-            path: rosenpass/netbird_cli.py
-          - key: rosenpass__off.sls
-            path: rosenpass/off.sls
-          - key: rosenpass__permissive.sls
-            path: rosenpass/permissive.sls
-          - key: rosenpass__strict.sls
-            path: rosenpass/strict.sls
-          - key: rosenpass__trial.jinja
-            path: rosenpass/trial.jinja
       - name: host-management-salt-pillar
         configMap:
           name: host-management-salt-pillar
@@ -269,14 +269,14 @@ spec:
             path: netbird.schema.yaml
           - key: netbird.sls
             path: netbird.sls
+          - key: pq.schema.yaml
+            path: pq.schema.yaml
+          - key: pq.sls
+            path: pq.sls
           - key: rescue.schema.yaml
             path: rescue.schema.yaml
           - key: rescue.sls
             path: rescue.sls
-          - key: rosenpass.schema.yaml
-            path: rosenpass.schema.yaml
-          - key: rosenpass.sls
-            path: rosenpass.sls
           - key: top.sls
             path: top.sls
       - name: salt-run
