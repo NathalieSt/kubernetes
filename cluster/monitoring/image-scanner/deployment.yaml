@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: image-scanner
-    app.kubernetes.io/version: dd83df1
+    app.kubernetes.io/version: a472884
   name: image-scanner
 spec:
   replicas: 1
@@ -15,13 +15,13 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: image-scanner
-        app.kubernetes.io/version: dd83df1
+        app.kubernetes.io/version: a472884
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       serviceAccountName: image-scanner
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/image-scanner:dd83df1@sha256:d234038024208557216e505defa00d105cb0d2e063fc03d39c38f0b1d2aac2bb
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/image-scanner:a472884@sha256:90152ad5021a278796b68927913f0939864d5a9098a671c2ae75ed495cebe915
         name: image-scanner
         ports:
         - containerPort: 8080
@@ -35,10 +35,6 @@ spec:
           value: image-scanner
         - name: IMAGE_SCANNER_INVENTORY_NAMESPACES
           value: ""
-        - name: IMAGE_SCANNER_GRYPE_IMAGE
-          value: anchore/grype:v0.121.1-nonroot@sha256:05f98b229a1041d5e8397edba7b073c84a4a2242f2b75fe5efeaba33ee4a3247
-        - name: IMAGE_SCANNER_GRYPE_CACHE_CLAIM
-          value: image-scanner-grype-cache-pvc
         - name: IMAGE_SCANNER_CLAMAV_NAMESPACE
           value: clamav
         - name: IMAGE_SCANNER_CLAMAV_CRONJOBS
@@ -51,10 +47,6 @@ spec:
           value: "900000"
         - name: IMAGE_SCANNER_PATROL_MAX_AGE_MS
           value: "86400000"
-        - name: IMAGE_SCANNER_SCAN_AVOID_NODES
-          value: raspberry-pi-5-0,raspberry-pi-5-1,raspberry-pi-5-2
-        - name: IMAGE_SCANNER_SCAN_PREFER_NODES
-          value: debian
         - name: IMAGE_SCANNER_VM_URL
           value: http://vmsingle-victoria-metrics-vmks.victoria-metrics.svc.cluster.local:8428
         - name: IMAGE_SCANNER_PINS_FILE
@@ -105,6 +97,16 @@ spec:
           value: curlimages/curl:8.22.0@sha256:58adaa4e8dca9c988bae2aba4ab3434a0bb2da16bbe3f92dec39ec7785166777
         - name: TZ
           value: Europe/Vienna
+        - name: IMAGE_SCANNER_GRYPE_IMAGE
+          value: anchore/grype:v0.121.1-nonroot@sha256:05f98b229a1041d5e8397edba7b073c84a4a2242f2b75fe5efeaba33ee4a3247
+        - name: IMAGE_SCANNER_GRYPE_CACHE_CLAIM
+          value: image-scanner-grype-cache-pvc
+        - name: IMAGE_SCANNER_GRYPE_DB_REFRESH_MS
+          value: "259200000"
+        - name: IMAGE_SCANNER_SCAN_AVOID_NODES
+          value: raspberry-pi-5-0,raspberry-pi-5-1,raspberry-pi-5-2
+        - name: IMAGE_SCANNER_SCAN_PREFER_NODES
+          value: debian
         - name: IMAGE_SCANNER_OIDC_AUTHORITY
           value: https://auth.netbird.nathalie-stiefsohn.eu
         - name: IMAGE_SCANNER_OIDC_CLIENT_ID
