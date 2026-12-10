@@ -867,7 +867,7 @@ data:
           "key": "image-scanner",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/image-scanner",
-          "version": "dd83df1@sha256:d234038024208557216e505defa00d105cb0d2e063fc03d39c38f0b1d2aac2bb",
+          "version": "a472884@sha256:90152ad5021a278796b68927913f0939864d5a9098a671c2ae75ed495cebe915",
           "file": "versions/monitoring.json",
           "inVersionsFile": true,
           "generators": [
@@ -1121,7 +1121,7 @@ data:
           "key": "homelab-docs",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/homelab-docs",
-          "version": "4b6c7b5@sha256:946edcf83a3c6aafbd78864e2b7cbf7cf59f49da9924bac02da7233f9c39704e",
+          "version": "b695b7d@sha256:47811fe1796a9a945ce3bcbf0afce96057fb46386727c05b8175bf0bfc8d79ef",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
