@@ -335,6 +335,7 @@ spec:
             path: /api/v3/status/
             port: 8000
           periodSeconds: 15
+          timeoutSeconds: 5
       volumes:
       - name: healthchecks-secret-guard-volume
         secret:

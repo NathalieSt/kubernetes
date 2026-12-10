@@ -187,11 +187,17 @@ spec:
           httpGet:
             path: /accounts/login/
             port: 8000
+            httpHeaders:
+            - name: Host
+              value: localhost
           periodSeconds: 15
         startupProbe:
           httpGet:
             path: /accounts/login/
             port: 8000
+            httpHeaders:
+            - name: Host
+              value: localhost
           periodSeconds: 10
           failureThreshold: 60
       volumes:

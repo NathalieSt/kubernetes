@@ -93,6 +93,7 @@ spec:
             path: /ping
             port: 7878
           periodSeconds: 30
+          timeoutSeconds: 5
         startupProbe:
           httpGet:
             path: /ping
