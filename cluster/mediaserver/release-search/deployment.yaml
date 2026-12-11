@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: release-search
-    app.kubernetes.io/version: 632c2e9
+    app.kubernetes.io/version: 2ba87d3
   name: release-search
 spec:
   replicas: 1
@@ -15,7 +15,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: release-search
-        app.kubernetes.io/version: 632c2e9
+        app.kubernetes.io/version: 2ba87d3
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
@@ -30,7 +30,7 @@ spec:
         - svc.cluster.local
         - cluster.local
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/release-search:632c2e9@sha256:cc41794c6213b761e0b6bf2d58dec632c99e9a7cfd3e4bb8205197414822699c
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/release-search:2ba87d3@sha256:d3354531024dad4d5bd3156208a0fa5b6a1a397bb58472a1bd98daba7e8c9766
         name: release-search
         ports:
         - containerPort: 8080
