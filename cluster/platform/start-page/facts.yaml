@@ -770,6 +770,17 @@ data:
           "usesCistern": false
         },
         {
+          "generator": "release-search",
+          "namespace": "jellyfin",
+          "group": "downloads",
+          "about": "Sonarr's search, every indexer on its own",
+          "url": "https://release-search.netbird.nathalie-stiefsohn.eu",
+          "entry": "guard",
+          "sleeps": false,
+          "sendsBackup": false,
+          "usesCistern": false
+        },
+        {
           "generator": "rimworld-together",
           "namespace": "rimworld-together",
           "group": "web",

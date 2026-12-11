@@ -28,6 +28,7 @@ spec:
           - flaresolverr
           - music-library-builder
           - stall-watch
+          - release-search
           - audiomuse-ai-flask
           - audiomuse-ai-worker
     - namespaceSelector:

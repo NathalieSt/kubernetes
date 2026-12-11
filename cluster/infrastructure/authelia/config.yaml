@@ -178,6 +178,9 @@ data:
         - redlib.netbird.nathalie-stiefsohn.eu
         policy: one_factor
       - domain:
+        - release-search.netbird.nathalie-stiefsohn.eu
+        policy: one_factor
+      - domain:
         - requests.netbird.nathalie-stiefsohn.eu
         policy: one_factor
       - domain:

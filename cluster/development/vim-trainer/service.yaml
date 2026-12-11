@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: vim-trainer
-    app.kubernetes.io/version: 00f9bbf
+    app.kubernetes.io/version: e571f4c
   name: vim-trainer
 spec:
   selector:

@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: device-configuration-manager
-    app.kubernetes.io/version: 2f49a70
+    app.kubernetes.io/version: "6e18347"
   name: device-configuration-manager
 spec:
   replicas: 1
@@ -17,14 +17,14 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: device-configuration-manager
-        app.kubernetes.io/version: 2f49a70
+        app.kubernetes.io/version: "6e18347"
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/device-configuration-manager:2f49a70@sha256:fb05adfce1a3d46591c74e3f908d61f7c7ef949cd7403d0c441afec942a52fb8
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/device-configuration-manager:6e18347@sha256:c378f64517286abc42adb2e5ad6d7f30eabf0c2bfd38ef223016c17eecc9f73b
         name: device-configuration-manager
         ports:
         - containerPort: 8080

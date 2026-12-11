@@ -460,6 +460,12 @@ data:
           description: Films, fetched and sorted
           namespace: jellyfin
           app: radarr
+      - release-search:
+          href: https://release-search.netbird.nathalie-stiefsohn.eu
+          icon: mdi-magnify
+          description: Sonarr's search, every indexer on its own
+          namespace: jellyfin
+          app: release-search
       - sabnzbd:
           href: https://sabnzbd.netbird.nathalie-stiefsohn.eu
           icon: sabnzbd.png

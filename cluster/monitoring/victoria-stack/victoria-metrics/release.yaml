@@ -1093,6 +1093,12 @@ spec:
                 probe_namespace: redlib
                 scale_to_zero: "true"
             - targets:
+              - http://release-search.jellyfin.svc.cluster.local:8080/
+              labels:
+                probe_name: release-search
+                probe_namespace: jellyfin
+                scale_to_zero: "false"
+            - targets:
               - http://sabnzbd.qbittorrent.svc.cluster.local:8081/
               labels:
                 probe_name: sabnzbd

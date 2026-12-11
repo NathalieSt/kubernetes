@@ -318,6 +318,13 @@ data:
           service: redlib
           middlewares:
           - authelia
+        release-search:
+          rule: Host(`release-search.netbird.nathalie-stiefsohn.eu`)
+          entryPoints:
+          - websecure
+          service: release-search
+          middlewares:
+          - authelia
         sabnzbd:
           rule: Host(`sabnzbd.netbird.nathalie-stiefsohn.eu`)
           entryPoints:
@@ -559,6 +566,10 @@ data:
           loadBalancer:
             servers:
             - url: http://redlib.redlib.svc.cluster.local:8080
+        release-search:
+          loadBalancer:
+            servers:
+            - url: http://release-search.jellyfin.svc.cluster.local:8080
         sabnzbd:
           loadBalancer:
             servers:
