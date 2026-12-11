@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: redlib
-    app.kubernetes.io/version: "7863139"
+    app.kubernetes.io/version: 531653d
   name: redlib
 spec:
   replicas: 1
@@ -15,13 +15,13 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: redlib
-        app.kubernetes.io/version: "7863139"
+        app.kubernetes.io/version: 531653d
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       automountServiceAccountToken: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/redlib:7863139@sha256:660abc3160a32716e63d2b3321803d6f4c7031160b0fb425a40cd97e0dfe94e5
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/redlib:531653d@sha256:a3c2cc0ac09afd1c30de59947faecc33ad814785011dce5a2a91bef297a336fa
         name: redlib
         ports:
         - containerPort: 8080

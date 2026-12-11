@@ -308,6 +308,9 @@ spec:
     name: reflector
     namespace: flux-system
   - kind: Kustomization
+    name: release-search
+    namespace: flux-system
+  - kind: Kustomization
     name: rimworld-together
     namespace: flux-system
   - kind: Kustomization

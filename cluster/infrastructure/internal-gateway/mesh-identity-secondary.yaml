@@ -42,6 +42,7 @@ spec:
   - qbittorrent
   - radarr
   - calendar
+  - release-search
   - sabnzbd
   - requests
   - sonarr

@@ -21,6 +21,7 @@ spec:
           - lidarr
           - bazarr
           - seerr
+          - release-search
     ports:
     - port: 9696
       protocol: TCP

@@ -22,6 +22,7 @@ spec:
           - bazarr
           - seerr
           - stall-watch
+          - release-search
     ports:
     - port: 8989
       protocol: TCP
