@@ -779,7 +779,7 @@ data:
           "key": "release-search",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/release-search",
-          "version": "2ba87d3@sha256:d3354531024dad4d5bd3156208a0fa5b6a1a397bb58472a1bd98daba7e8c9766",
+          "version": "836cd71@sha256:a80ddf1a214f7f74d9cd52599cbaf6c20668041e9bef46aa2d5d0297e0d0bab5",
           "file": "versions/mediaserver.json",
           "inVersionsFile": true,
           "generators": [
