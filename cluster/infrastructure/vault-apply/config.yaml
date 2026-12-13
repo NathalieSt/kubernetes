@@ -251,6 +251,7 @@ data:
     vpn qbittorrent user password
     radarr/db radarr username=radarr password@random
     radicale/users radicale htpasswd
+    release-search release-search jellyfin-user jellyfin-password
     seerr/db seerr username=seerr password@random
     sonarr/db sonarr username=sonarr password@random
     tandoor/oidc tandoor client-secret
@@ -442,6 +443,10 @@ data:
           "radicale": {
             "name": "radicale",
             "policy": "path \"kvv2/data/radicale/users\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/radicale/users\" {\n  capabilities = [\"read\"]\n}\n"
+          },
+          "release-search": {
+            "name": "release-search",
+            "policy": "path \"kvv2/data/release-search\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/release-search\" {\n  capabilities = [\"read\"]\n}\n"
           },
           "seerr": {
             "name": "seerr",
@@ -990,6 +995,21 @@ data:
             ],
             "token_ttl": 600
           },
+          "release-search": {
+            "backend": "kubernetes",
+            "role_name": "release-search",
+            "bound_service_account_names": [
+              "release-search-vault-serviceaccount"
+            ],
+            "bound_service_account_namespaces": [
+              "jellyfin"
+            ],
+            "audience": "vault",
+            "token_policies": [
+              "${vault_policy.release-search.name}"
+            ],
+            "token_ttl": 600
+          },
           "seerr": {
             "backend": "kubernetes",
             "role_name": "seerr",
@@ -1520,6 +1540,12 @@ data:
         },
         {
           "from": "vault_kv_secret_v2.radicale_radicale_users",
+          "lifecycle": {
+            "destroy": false
+          }
+        },
+        {
+          "from": "vault_kv_secret_v2.release-search_release-search",
           "lifecycle": {
             "destroy": false
           }

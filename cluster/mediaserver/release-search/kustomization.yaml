@@ -4,6 +4,7 @@ kind: Kustomization
 metadata:
   name: release-search
 resources:
+- vault-secrets.yaml
 - deployment.yaml
 - service.yaml
 - egress-network-policy.yaml

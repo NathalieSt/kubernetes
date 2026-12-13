@@ -35,6 +35,7 @@ The KV paths themselves are not OpenTofu resources — see Placeholders below.
 | `prowlarr` | `jellyfin` | `kvv2/prowlarr/db` |
 | `bazarr` | `jellyfin` | `kvv2/bazarr/db` |
 | `seerr` | `jellyfin` | `kvv2/seerr/db` |
+| `release-search` | `jellyfin` | `kvv2/release-search` |
 | `gameyfin` | `gameyfin` | `kvv2/gameyfin/secrets` |
 | `image-scanner` | `image-scanner` | `kvv2/image-scanner`, `kvv2/image-scanner/db` |
 | `tandoor` | `tandoor` | `kvv2/tandoor/oidc`, `kvv2/tandoor/db` |

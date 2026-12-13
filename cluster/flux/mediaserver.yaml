@@ -275,6 +275,7 @@ spec:
   dependsOn:
   - name: namespaces
   - name: flux-rbac
+  - name: jellyfin
   - name: sonarr
   - name: prowlarr
   - name: reflector

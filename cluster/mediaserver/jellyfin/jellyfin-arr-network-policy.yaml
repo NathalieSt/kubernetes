@@ -20,6 +20,7 @@ spec:
           - radarr
           - lidarr
           - seerr
+          - release-search
     ports:
     - port: 8096
       protocol: TCP
