@@ -73,6 +73,7 @@ prowlarr/db prowlarr username=prowlarr password@random
 vpn qbittorrent user password
 radarr/db radarr username=radarr password@random
 radicale/users radicale htpasswd
+release-search release-search jellyfin-user jellyfin-password
 seerr/db seerr username=seerr password@random
 sonarr/db sonarr username=sonarr password@random
 tandoor/oidc tandoor client-secret

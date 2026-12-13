@@ -45,6 +45,8 @@ data:
     dumps=$(mktemp -p "$SCRATCH" .dumps-XXXXXX)
     find "$SCRATCH" -name '.*' -prune -o -type f -name '*.sql' -print > "$dumps"
     while IFS= read -r dump; do
+      # A dump by its header, not its name: a repository checkout is full of migration .sql files.
+      head -c 200 "$dump" | grep -q 'PostgreSQL database cluster dump' || continue
       # pg_dumpall's own last line: a stream that ended early does not have it.
       tail -c 200 "$dump" | grep -q 'PostgreSQL database cluster dump complete' ||
         { echo "FAIL  ${dump#"$SCRATCH"/}: ends early"; exit 1; }
@@ -92,6 +94,7 @@ data:
     import os
     import shutil
     import sqlite3
+    import stat
     import sys
     import tempfile
 
@@ -102,6 +105,9 @@ data:
 
     def is_sqlite(path):
         try:
+            # Regular files only: opening a restored FIFO (Postfix's pickup) blocks for ever.
+            if not stat.S_ISREG(os.lstat(path).st_mode):
+                return False
             with open(path, "rb") as f:
                 return f.read(len(HEADER)) == HEADER
         except OSError:

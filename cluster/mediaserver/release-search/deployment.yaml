@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: release-search
-    app.kubernetes.io/version: 836cd71
+    app.kubernetes.io/version: 5cac8bd
   name: release-search
 spec:
   replicas: 1
@@ -15,7 +15,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: release-search
-        app.kubernetes.io/version: 836cd71
+        app.kubernetes.io/version: 5cac8bd
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
@@ -30,7 +30,7 @@ spec:
         - svc.cluster.local
         - cluster.local
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/release-search:836cd71@sha256:a80ddf1a214f7f74d9cd52599cbaf6c20668041e9bef46aa2d5d0297e0d0bab5
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/release-search:5cac8bd@sha256:d9eb2f90fc25956c8883ca404ae1c7134c4c5c96310d0b13f39bde35f7a5fbd2
         name: release-search
         ports:
         - containerPort: 8080
@@ -44,6 +44,26 @@ spec:
           value: http://sonarr.jellyfin.svc.cluster.local:8989
         - name: RELEASE_SEARCH_PROWLARR_URL
           value: http://prowlarr.jellyfin.svc.cluster.local:9696
+        - name: RELEASE_SEARCH_SONARR_LINK
+          value: https://sonarr.netbird.nathalie-stiefsohn.eu
+        - name: RELEASE_SEARCH_PROWLARR_LINK
+          value: https://prowlarr.netbird.nathalie-stiefsohn.eu
+        - name: RELEASE_SEARCH_JELLYFIN_URL
+          value: http://jellyfin.jellyfin.svc.cluster.local:8096
+        - name: RELEASE_SEARCH_JELLYFIN_LINK
+          value: https://jellyfin.netbird.nathalie-stiefsohn.eu
+        - name: RELEASE_SEARCH_JELLYFIN_USER
+          valueFrom:
+            secretKeyRef:
+              key: jellyfin-user
+              name: release-search-secret
+              optional: true
+        - name: RELEASE_SEARCH_JELLYFIN_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: jellyfin-password
+              name: release-search-secret
+              optional: true
         resources:
           requests:
             cpu: 25m
