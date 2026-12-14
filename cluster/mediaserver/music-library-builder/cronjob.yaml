@@ -4,7 +4,7 @@ kind: CronJob
 metadata:
   labels:
     app.kubernetes.io/name: music-library-builder
-    app.kubernetes.io/version: 9b332c1
+    app.kubernetes.io/version: 6e11dc0
   name: music-library-builder-sync
 spec:
   schedule: 30 4 * * *
@@ -21,7 +21,7 @@ spec:
         metadata:
           labels:
             app.kubernetes.io/name: music-library-builder
-            app.kubernetes.io/version: 9b332c1
+            app.kubernetes.io/version: 6e11dc0
         spec:
           imagePullSecrets:
           - name: forgejo-registry-secret
@@ -48,7 +48,7 @@ spec:
           - args:
             - ./bin/mlb.mjs
             - sync
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/music-library-builder:9b332c1@sha256:4129c6cdad9b1c63a26fde85a3bd71fa7b54f3c1a56b4f408bfb248554287d5b
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/music-library-builder:6e11dc0@sha256:83b5aa35eafdcbab3305050d18f614b2a46829045222b75167f60d6cc5d950f0
             name: music-library-builder-sync
             volumeMounts:
             - mountPath: /media

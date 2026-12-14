@@ -17,7 +17,15 @@ rules:
   - pods
   - events
   - services
+  - endpoints
   - persistentvolumeclaims
+  - persistentvolumes
+  - configmaps
+  - serviceaccounts
+  - limitranges
+  - resourcequotas
+  - podtemplates
+  - replicationcontrollers
   verbs:
   - get
   - list
@@ -30,104 +38,45 @@ rules:
   - get
 - apiGroups:
   - apps
-  resources:
-  - deployments
-  - statefulsets
-  - daemonsets
-  - replicasets
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
   - batch
-  resources:
-  - jobs
-  - cronjobs
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
+  - autoscaling
+  - policy
   - networking.k8s.io
-  resources:
-  - networkpolicies
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
+  - discovery.k8s.io
+  - storage.k8s.io
+  - apiextensions.k8s.io
+  - apiregistration.k8s.io
+  - admissionregistration.k8s.io
+  - rbac.authorization.k8s.io
+  - scheduling.k8s.io
+  - node.k8s.io
+  - coordination.k8s.io
+  - certificates.k8s.io
+  - flowcontrol.apiserver.k8s.io
+  - resource.k8s.io
+  - metrics.k8s.io
   - kustomize.toolkit.fluxcd.io
-  resources:
-  - kustomizations
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
   - helm.toolkit.fluxcd.io
-  resources:
-  - helmreleases
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
   - source.toolkit.fluxcd.io
-  resources:
-  - gitrepositories
-  - helmrepositories
-  - ocirepositories
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
+  - notification.toolkit.fluxcd.io
   - secrets.hashicorp.com
-  resources:
-  - vaultstaticsecrets
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
   - postgresql.cnpg.io
-  resources:
-  - clusters
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
   - keda.sh
-  resources:
-  - scaledobjects
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
+  - eventing.keda.sh
   - cert-manager.io
-  resources:
-  - certificates
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
+  - acme.cert-manager.io
   - k8up.io
-  resources:
-  - schedules
-  - backups
-  - prunes
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
   - cilium.io
+  - operator.victoriametrics.com
+  - netbird.io
+  - helm.cattle.io
+  - k3s.cattle.io
+  - upgrade.cattle.io
+  - nfd.k8s-sigs.io
+  - deviceplugin.intel.com
+  - fpga.intel.com
   resources:
-  - ciliumnetworkpolicies
+  - "*"
   verbs:
   - get
   - list

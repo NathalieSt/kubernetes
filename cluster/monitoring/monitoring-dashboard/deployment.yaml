@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: monitoring-dashboard
-    app.kubernetes.io/version: ea98231
+    app.kubernetes.io/version: 544c0a6
   name: monitoring-dashboard
 spec:
   replicas: 1
@@ -15,14 +15,14 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: monitoring-dashboard
-        app.kubernetes.io/version: ea98231
+        app.kubernetes.io/version: 544c0a6
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/monitoring-dashboard:ea98231@sha256:e434b8a1dcd2e09436a1f0c5470a622e43fd21d6c0ad2b0fdfcb8020139f8e9c
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/monitoring-dashboard:544c0a6@sha256:e62a10c3348c4ca95e7e729f0a779e56a47f09cd77e9d05e70d671299078d235
         name: monitoring-dashboard
         ports:
         - containerPort: 8080
