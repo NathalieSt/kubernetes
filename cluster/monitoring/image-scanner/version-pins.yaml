@@ -1110,7 +1110,7 @@ data:
           "key": "cluster-console",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/cluster-console",
-          "version": "466e6b2@sha256:5845e44cc61fbce319bda75578f3b64c9b33ed17a12822a8ef927c8e685641fc",
+          "version": "0c7420b@sha256:d006edabdc6417fa6a62ba4209cea0aa180615cec0e458b0b8de579d1cc43ed7",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
