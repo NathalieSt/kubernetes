@@ -20,6 +20,12 @@ spec:
       periodSeconds: 30
       timeoutSeconds: 30
       failureThreshold: 10
+    liveness:
+      periodSeconds: 30
+      timeoutSeconds: 30
+      failureThreshold: 10
+      isolationCheck:
+        enabled: false
   managed:
     roles:
     - name: authelia
