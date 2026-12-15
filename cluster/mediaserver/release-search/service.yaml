@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: release-search
-    app.kubernetes.io/version: 9c0a2ac
+    app.kubernetes.io/version: 695e75a
   name: release-search
 spec:
   selector:

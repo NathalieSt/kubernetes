@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: fermentation-tracker
-    app.kubernetes.io/version: 421b059
+    app.kubernetes.io/version: 3694a49
   name: fermentation-tracker
 spec:
   replicas: 1
@@ -17,14 +17,14 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: fermentation-tracker
-        app.kubernetes.io/version: 421b059
+        app.kubernetes.io/version: 3694a49
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/fermentation-tracker:421b059@sha256:50a9fe1cd3ae19f33c883f642b388cda48e593326b4148bb384f28d8534ef769
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/fermentation-tracker:3694a49@sha256:ddab890027cd7992b8d4e9d7d7b05d40a910f7ed27c0063af655f2d782b51adc
         name: fermentation-tracker
         ports:
         - containerPort: 8080

@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: host-management
-    app.kubernetes.io/version: f30e768
+    app.kubernetes.io/version: 4deaec5
   name: host-management
 spec:
   replicas: 1
@@ -19,7 +19,7 @@ spec:
         checksum/config: 0a578b8db7c80252
       labels:
         app.kubernetes.io/name: host-management
-        app.kubernetes.io/version: f30e768
+        app.kubernetes.io/version: 4deaec5
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
@@ -48,7 +48,7 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/host-management:f30e768@sha256:535f2cdd4a7345a491ccfca687de8d21da738f7c3be38f70f543987c2d2a3c14
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/host-management:4deaec5@sha256:66475b9c189bb36f4acd4f6db051218ecb1d72a49ea59f36e8521a36efad556b
         name: host-management
         ports:
         - containerPort: 8080
