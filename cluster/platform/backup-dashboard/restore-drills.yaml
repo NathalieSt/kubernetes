@@ -32,7 +32,7 @@ spec:
             - anki-sync
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -212,7 +212,7 @@ spec:
             - changedetection
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -392,7 +392,7 @@ spec:
             - code-server
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -572,7 +572,7 @@ spec:
             - diary
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -754,7 +754,7 @@ spec:
             - /scratch
             - --sample
             - /data/gitea-shared-storage=20
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -934,7 +934,7 @@ spec:
             - forgejo-pg-cluster
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -1114,7 +1114,7 @@ spec:
             - host-management
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -1294,7 +1294,7 @@ spec:
             - karakeep
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -1474,7 +1474,7 @@ spec:
             - kavita
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -1654,7 +1654,7 @@ spec:
             - mail
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -1834,7 +1834,7 @@ spec:
             - opnsense-backup
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -2014,7 +2014,7 @@ spec:
             - paperless
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -2194,7 +2194,7 @@ spec:
             - postgres
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -2374,7 +2374,7 @@ spec:
             - radicale
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -2554,7 +2554,7 @@ spec:
             - tandoor
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -2734,7 +2734,7 @@ spec:
             - trilium
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -2920,7 +2920,7 @@ spec:
             - _seal-config
             - --expect
             - _shamir-kek
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch
@@ -3100,7 +3100,7 @@ spec:
             - vim-trainer
             - --target
             - /scratch
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:4acb7dc@sha256:467345e888df21908c5c08f51481e638fc4b7ae320059334235ab5292044af0e
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
             name: restore
             volumeMounts:
             - mountPath: /scratch

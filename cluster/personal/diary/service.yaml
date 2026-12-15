@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: diary
-    app.kubernetes.io/version: 742c60d
+    app.kubernetes.io/version: 2e171fe
   name: diary
 spec:
   selector:
