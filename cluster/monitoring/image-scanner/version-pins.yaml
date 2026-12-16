@@ -1033,7 +1033,7 @@ data:
           "key": "password-manager",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/password-manager",
-          "version": "1423062@sha256:cbae131f7b1cec65c8d3801db2957ba8ccfb0770eaabc033655225cc9da9ce98",
+          "version": "31252cc@sha256:6ca3de422be68b7aeda10186e4efadc506449bc9e6250f91992246e7a5aa8e8e",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -1044,7 +1044,7 @@ data:
           "key": "password-server",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/password-server",
-          "version": "1423062@sha256:687b88ad1adfd1fc6937141dd83e9041acbfc1cbccc3a687c8d930d34b4a63c2",
+          "version": "31252cc@sha256:958d7f506691f138378882bc9e005501fffac28453e835de0d7cea0ead12e94c",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
