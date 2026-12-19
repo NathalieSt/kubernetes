@@ -343,7 +343,7 @@ data:
           "key": "forgejo-pg",
           "kind": "image",
           "repository": "ghcr.io/cloudnative-pg/postgresql",
-          "version": "17.11-standard-trixie@sha256:b310491521ece4ec0f5a44008ac607352e96bff20883833d0acd833d80d26c5b",
+          "version": "18.7-standard-trixie@sha256:4c7059a6c3e560e40347075e8a929c6a62aa3ca87daa0b7d53129f90212de6d5",
           "file": "versions/infrastructure.json",
           "inVersionsFile": true,
           "generators": [
@@ -491,7 +491,7 @@ data:
           "key": "main-pg",
           "kind": "image",
           "repository": "ghcr.io/cloudnative-pg/postgresql",
-          "version": "17.11-standard-trixie@sha256:b310491521ece4ec0f5a44008ac607352e96bff20883833d0acd833d80d26c5b",
+          "version": "18.7-standard-trixie@sha256:4c7059a6c3e560e40347075e8a929c6a62aa3ca87daa0b7d53129f90212de6d5",
           "file": "versions/infrastructure.json",
           "inVersionsFile": true,
           "generators": [
