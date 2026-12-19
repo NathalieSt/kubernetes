@@ -5,6 +5,7 @@ metadata:
   name: forgejo-pg
 spec:
   instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.11-standard-trixie@sha256:b310491521ece4ec0f5a44008ac607352e96bff20883833d0acd833d80d26c5b
   storage:
     storageClass: nfs-local
     size: 15Gi
