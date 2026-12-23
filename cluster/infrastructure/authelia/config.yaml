@@ -203,7 +203,7 @@ data:
         policy: one_factor
       - domain:
         - vscode.netbird.nathalie-stiefsohn.eu
-        policy: one_factor
+        policy: two_factor
     session:
       secret: "{{ secret `/secrets/authelia/session-secret` }}"
       cookies:

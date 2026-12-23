@@ -132,7 +132,7 @@ data:
           "group": "development",
           "about": "VS Code in the browser",
           "url": "https://vscode.netbird.nathalie-stiefsohn.eu",
-          "entry": "guard",
+          "entry": "second",
           "sleeps": false,
           "sendsBackup": true,
           "usesCistern": false,

@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: image-scanner
-    app.kubernetes.io/version: 6350c1d
+    app.kubernetes.io/version: 53622c7
   name: image-scanner
 spec:
   selector:

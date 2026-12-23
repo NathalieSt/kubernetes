@@ -14,7 +14,7 @@ spec:
   template:
     metadata:
       annotations:
-        homelab/ntfy-start-hash: e41d9ae337927db1
+        homelab/ntfy-start-hash: 6e78a665a0c4fe5b
       labels:
         app.kubernetes.io/name: ntfy
         app.kubernetes.io/version: v2.38.1
@@ -269,7 +269,7 @@ spec:
               key: auth-tokens
               name: ntfy-auth-secret
         - name: NTFY_AUTH_ACCESS_DECLARED
-          value: healthchecks:healthchecks:wo,glitchtip:glitchtip:wo,changedetection:changedetection:wo,victoria-metrics:alerts-vpn:wo,victoria-metrics:alerts-storage:wo,victoria-metrics:alerts-nodes:wo,victoria-metrics:alerts-platform:wo,victoria-metrics:alerts-apps:wo,victoria-metrics:alerts-monitoring:wo,forgejo-ci:ci:wo,jellyfin:jellyfin:wo,music-library-builder:music-library-builder:wo,fermentation-tracker:fermentation-tracker:wo,image-scanner:image-scanner:wo,password-server:password-server:wo,price-tracker:price-tracker:wo,hosts:hosts:wo
+          value: healthchecks:healthchecks:wo,glitchtip:glitchtip:wo,changedetection:changedetection:wo,victoria-metrics:alerts-vpn:wo,victoria-metrics:alerts-storage:wo,victoria-metrics:alerts-nodes:wo,victoria-metrics:alerts-platform:wo,victoria-metrics:alerts-apps:wo,victoria-metrics:alerts-monitoring:wo,forgejo-ci:ci:wo,jellyfin:jellyfin:wo,music-library-builder:music-library-builder:wo,fermentation-tracker:fermentation-tracker:wo,image-scanner:image-scanner:wo,password-server:password-server:wo,price-tracker:price-tracker:wo,arr:media:wo,hosts:hosts:wo
         resources:
           requests:
             cpu: 10m

@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: password-server
-    app.kubernetes.io/version: b7a8cfb
+    app.kubernetes.io/version: 5a12eb5
   name: password-server
 spec:
   replicas: 1
@@ -15,14 +15,14 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: password-server
-        app.kubernetes.io/version: b7a8cfb
+        app.kubernetes.io/version: 5a12eb5
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/password-server:b7a8cfb@sha256:958d7f506691f138378882bc9e005501fffac28453e835de0d7cea0ead12e94c
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/password-server:5a12eb5@sha256:b40a88d8d69e20000c18653f2d40d44f1b3c889df3e67e764b23a136bc826b08
         name: password-server
         ports:
         - containerPort: 8080
