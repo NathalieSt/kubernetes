@@ -248,7 +248,7 @@ data:
           "key": "vim-trainer",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/vim-trainer",
-          "version": "4b0b3f3@sha256:dbd4ddbfa03bc48a27677527567e9c9bc1d6035af7f3a67643dab7424e7c4272",
+          "version": "0260844@sha256:ed42e1f49861f82a1dfcddafaeb332fe1e990be9fc8d236e604cd1ad88a56820",
           "file": "versions/development.json",
           "inVersionsFile": true,
           "generators": [
@@ -343,7 +343,7 @@ data:
           "key": "forgejo-pg",
           "kind": "image",
           "repository": "ghcr.io/cloudnative-pg/postgresql",
-          "version": "17.11-standard-trixie@sha256:b310491521ece4ec0f5a44008ac607352e96bff20883833d0acd833d80d26c5b",
+          "version": "18.7-standard-trixie@sha256:4c7059a6c3e560e40347075e8a929c6a62aa3ca87daa0b7d53129f90212de6d5",
           "file": "versions/infrastructure.json",
           "inVersionsFile": true,
           "generators": [
@@ -491,7 +491,7 @@ data:
           "key": "main-pg",
           "kind": "image",
           "repository": "ghcr.io/cloudnative-pg/postgresql",
-          "version": "17.11-standard-trixie@sha256:b310491521ece4ec0f5a44008ac607352e96bff20883833d0acd833d80d26c5b",
+          "version": "18.7-standard-trixie@sha256:4c7059a6c3e560e40347075e8a929c6a62aa3ca87daa0b7d53129f90212de6d5",
           "file": "versions/infrastructure.json",
           "inVersionsFile": true,
           "generators": [
@@ -735,7 +735,7 @@ data:
           "key": "music-library-builder",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/music-library-builder",
-          "version": "38078d2@sha256:a05ae736ff4a1350ee79c7bc48167f5a26a133a972c7821860c7e9f664c9ddc5",
+          "version": "fa6b1e1@sha256:506beac84dafc7f422c444e08354b3697ed0dafd30743fa9466d079b386d6669",
           "file": "versions/mediaserver.json",
           "inVersionsFile": true,
           "generators": [
@@ -779,7 +779,7 @@ data:
           "key": "release-search",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/release-search",
-          "version": "695e75a@sha256:77a419a5e67254048a186803d81cf4666a7658a8c4440e34a9f3bc2e287445bb",
+          "version": "8ecb041@sha256:cd589cd6b8a00e427663d2392034300f98a866b32bee65d16510563467f8351d",
           "file": "versions/mediaserver.json",
           "inVersionsFile": true,
           "generators": [
@@ -878,7 +878,7 @@ data:
           "key": "image-scanner",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/image-scanner",
-          "version": "6350c1d@sha256:3bcfa654ec7a555deb1f0bd3d7337bf673a7475872852a6a0ff5119bc86832b1",
+          "version": "53622c7@sha256:ee7eb8d9f70e6c4eb3e7da028b5060d1e67d1878832dd0d8168195d5eec68c23",
           "file": "versions/monitoring.json",
           "inVersionsFile": true,
           "generators": [
@@ -889,7 +889,7 @@ data:
           "key": "monitoring-dashboard",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/monitoring-dashboard",
-          "version": "d7a1367@sha256:6b5a73b215795bc4130f18520658ce9af67787d04dc8e8b8ee2d67fedd9751f6",
+          "version": "9402dc3@sha256:a5d91686e27bd0d29b5eefce86b259b506355d3ea61a27f03007668650081d04",
           "file": "versions/monitoring.json",
           "inVersionsFile": true,
           "generators": [
@@ -967,7 +967,7 @@ data:
           "key": "device-configuration-manager",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/device-configuration-manager",
-          "version": "473f070@sha256:277290b67d43e8195877d8e972bbae50a2eaa68c6381a70f8c8680de7112a83c",
+          "version": "cc7056f@sha256:8c421345610650b3bdc7169bc08619bdafcadfb0b918cf207c1508e9b76120e3",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -978,7 +978,7 @@ data:
           "key": "diary",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/diary",
-          "version": "2e171fe@sha256:5cc4ecf26a790dd8ed1c7bc47907d55dd2e4afc67e1c2012ab32765b6638c099",
+          "version": "a391b44@sha256:5218d38988c450ebbc200dd49d5964c6b90db7921921893391905bb459b36518",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -989,7 +989,7 @@ data:
           "key": "fermentation-tracker",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/fermentation-tracker",
-          "version": "3694a49@sha256:ddab890027cd7992b8d4e9d7d7b05d40a910f7ed27c0063af655f2d782b51adc",
+          "version": "9f55400@sha256:67b1b95c577102be1ef547b2cb32ada75d25a41a0c2634b6c79cfca1f3dabdd5",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -1033,7 +1033,7 @@ data:
           "key": "password-manager",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/password-manager",
-          "version": "b7a8cfb@sha256:09f493b908a737e7b1bcbacd970e1f5ca3622ad00d2455bdf01a6de1ecfba544",
+          "version": "5a12eb5@sha256:0acad3b1711db8a1c9ece8869008ba3c099ffbcbbaea247c30411630e3787214",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -1044,7 +1044,7 @@ data:
           "key": "password-server",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/password-server",
-          "version": "b7a8cfb@sha256:958d7f506691f138378882bc9e005501fffac28453e835de0d7cea0ead12e94c",
+          "version": "5a12eb5@sha256:b40a88d8d69e20000c18653f2d40d44f1b3c889df3e67e764b23a136bc826b08",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -1055,7 +1055,7 @@ data:
           "key": "price-tracker",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker",
-          "version": "8f1ab52@sha256:551bf6949ef433b9682a82c8c58da5f6fa0a9bc08e8b442d9d80e53264cfd660",
+          "version": "2860d8e@sha256:416d650b071520f607b6bcd5ff9c5e53020a523f1f8178b54e30e0fc2211efb0",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -1110,7 +1110,7 @@ data:
           "key": "cluster-console",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/cluster-console",
-          "version": "c790a25@sha256:b6a3fe33220755e79ab5f7a7fafb6533911a13f9b1815695b915c01bad5a59c4",
+          "version": "2778086@sha256:6432cf8b1cf781eced4fe27c7f956c9fae72526f5e1591de4b4c1701af808fa4",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
@@ -1132,7 +1132,7 @@ data:
           "key": "homelab-docs",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/homelab-docs",
-          "version": "d4b09f0@sha256:cd45b5a4544f691392c76ba628613d6c2733dd007af479a9b32010f2449270d7",
+          "version": "fd99e72@sha256:5e09307f0e68a37c43bbc3156ebb279fcbfd6d2ff51cd3d34469eda1d7565dbc",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
@@ -1154,7 +1154,7 @@ data:
           "key": "host-management",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/host-management",
-          "version": "4deaec5@sha256:66475b9c189bb36f4acd4f6db051218ecb1d72a49ea59f36e8521a36efad556b",
+          "version": "0687ecc@sha256:a617175acdfa72781accdf73b337d0c9b31769eb0c69a0eb05d44ca849d6ae75",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
@@ -1176,7 +1176,7 @@ data:
           "key": "start-page",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/start-page",
-          "version": "66d9a6e@sha256:82c58c6379afcf3e6b073d8c4f43de536f53f9f56c7ac6d8d13410d2c53f8cca",
+          "version": "4b954f8@sha256:228215d229998ad23fb99f734fbe0394cc27e4465fe0ba09a45fba0367df2871",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [

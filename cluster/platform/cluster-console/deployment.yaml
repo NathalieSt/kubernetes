@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: cluster-console
-    app.kubernetes.io/version: c790a25
+    app.kubernetes.io/version: "2778086"
   name: cluster-console
 spec:
   replicas: 1
@@ -15,14 +15,14 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: cluster-console
-        app.kubernetes.io/version: c790a25
+        app.kubernetes.io/version: "2778086"
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       serviceAccountName: cluster-console
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/cluster-console:c790a25@sha256:b6a3fe33220755e79ab5f7a7fafb6533911a13f9b1815695b915c01bad5a59c4
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/cluster-console:2778086@sha256:6432cf8b1cf781eced4fe27c7f956c9fae72526f5e1591de4b4c1701af808fa4
         name: cluster-console
         ports:
         - containerPort: 8080
