@@ -46,7 +46,7 @@ data:
           "group": "platform",
           "about": "K8up backups: browse, restore, trigger",
           "url": "https://backups.netbird.nathalie-stiefsohn.eu",
-          "entry": "guard",
+          "entry": "second",
           "sleeps": false,
           "sendsBackup": false,
           "usesCistern": false

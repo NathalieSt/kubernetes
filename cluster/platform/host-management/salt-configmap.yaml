@@ -103,10 +103,110 @@ kind: ConfigMap
 metadata:
   name: host-management-salt-states
 data:
+  harden__audit-policy.yaml: |
+    # Managed by Salt (harden.audit), from kubernetes-generator. The first rule that matches decides.
+    # Names, never contents: Metadata records who, what and when, and no Secret.
+    apiVersion: audit.k8s.io/v1
+    kind: Policy
+    omitStages: [RequestReceived]
+    rules:
+      # The API server itself, and kubelets doing their work, all day long.
+      - level: None
+        users: ["system:apiserver"]
+      - level: None
+        userGroups: ["system:nodes"]
+      # Bookkeeping k3s does as an admin.
+      - level: None
+        resources:
+          - group: ""
+            resources: [events]
+          - group: events.k8s.io
+          - group: coordination.k8s.io
+          - group: authorization.k8s.io
+          - group: authentication.k8s.io
+      # Who read a Secret. A watch is left out: every controller holds one open.
+      - level: Metadata
+        verbs: [get, list]
+        resources:
+          - group: ""
+            resources: [secrets]
+      # A way into a running pod, or a token to act as someone else.
+      - level: Metadata
+        verbs: [create, get, update, patch]
+        resources:
+          - group: ""
+            resources: [pods/exec, pods/attach, pods/portforward, pods/ephemeralcontainers, serviceaccounts/token, nodes/proxy]
+      # What decides who may do what, and what may talk to what.
+      - level: Metadata
+        verbs: [create, update, patch, delete, deletecollection]
+        resources:
+          - group: rbac.authorization.k8s.io
+          - group: admissionregistration.k8s.io
+          - group: networking.k8s.io
+            resources: [networkpolicies]
+          - group: cilium.io
+            resources: [ciliumnetworkpolicies, ciliumclusterwidenetworkpolicies]
+          - group: ""
+            resources: [secrets, serviceaccounts]
+      # Every change made with the admin kubeconfig, that is, by a person.
+      - level: Metadata
+        userGroups: ["system:masters"]
+        verbs: [create, update, patch, delete, deletecollection]
+      - level: None
+  harden__audit.sls: |
+    {#- Who read a Secret, opened a shell or changed a permission, kept by the API server. Servers
+        only: an agent has no API server. Vector ships the file to VictoriaLogs. #}
+    {%- if salt["service.available"]("k3s") %}
+
+    k3s-audit-policy:
+      file.managed:
+        - name: /etc/rancher/k3s/audit-policy.yaml
+        - source: salt://harden/audit-policy.yaml
+        - mode: "0600"
+
+    k3s-audit-log-dir:
+      file.directory:
+        - name: /var/log/k3s-audit
+        - mode: "0700"
+
+    {#- At most 400 MB on the disk etcd shares. #}
+    k3s-audit:
+      file.managed:
+        - name: /etc/rancher/k3s/config.yaml.d/70-audit.yaml
+        - makedirs: True
+        - mode: "0600"
+        - contents: |
+            # Managed by Salt (harden.audit), from kubernetes-generator.
+            kube-apiserver-arg+:
+              - "audit-policy-file=/etc/rancher/k3s/audit-policy.yaml"
+              - "audit-log-path=/var/log/k3s-audit/audit.log"
+              - "audit-log-maxsize=100"
+              - "audit-log-maxbackup=3"
+              - "audit-log-maxage=14"
+        - require:
+          - file: k3s-audit-policy
+          - file: k3s-audit-log-dir
+
+    {#- Not restarted here: three servers restarting at once is etcd without a quorum. #}
+    k3s-audit-pending:
+      test.show_notification:
+        - text: Written. It applies once k3s restarts; run service.restart k3s from Fleet, one server at a time, and wait for the node to be Ready before the next.
+        - onchanges:
+          - file: k3s-audit-policy
+          - file: k3s-audit
+
+    {%- else %}
+
+    k3s-audit-skipped:
+      test.show_notification:
+        - text: No k3s server on this host; nothing to record.
+
+    {%- endif %}
   harden__init.sls: |
     {#- What a host does so that a compromised pod or a guessed password gets less far. Each part
         applies alone too: `state.apply harden.seccomp`. One canary first, as for `rescue`. #}
     include:
+      - harden.audit
       - harden.seccomp
       - harden.ssh
   harden__seccomp.sls: |

@@ -56,7 +56,7 @@ data:
         policy: bypass
       - domain:
         - backups.netbird.nathalie-stiefsohn.eu
-        policy: one_factor
+        policy: two_factor
       - domain:
         - bazarr.netbird.nathalie-stiefsohn.eu
         policy: one_factor
@@ -251,7 +251,7 @@ data:
           client_name: backup-dashboard
           public: false
           client_secret: "{{ if glob `/secrets/oidc-clients/backup-dashboard` }}{{ secret `/secrets/oidc-clients/backup-dashboard` }}{{ else }}unwritten-secret-for-backup-dashboard{{ end }}"
-          authorization_policy: one_factor
+          authorization_policy: two_factor
           require_pkce: true
           pkce_challenge_method: S256
           redirect_uris:

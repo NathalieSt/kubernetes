@@ -8,6 +8,24 @@ spec:
   - name: victoria-logs
     interval: 1m
     rules:
+    - alert: VictoriaLogsReceivingNothing
+      expr: (sum(increase(vl_rows_ingested_total{job="victoria-logs"}[15m])) or vector(0)) == 0
+      for: 30m
+      labels:
+        severity: critical
+        topic: alerts-monitoring
+      annotations:
+        description: VictoriaLogs is down or unreachable. If its pod is stuck, look at its node's NFS mounts and load. The nodes keep only 50 MB of logs per container, so older lines are being lost.
+        summary: No log line has been stored for 30 minutes
+    - alert: VectorNodeSendsNoLogs
+      expr: sum by (node) (increase(vector_component_sent_events_total{component_id="vlogs"}[1h])) == 0
+      for: 1h
+      labels:
+        severity: warning
+        topic: alerts-monitoring
+      annotations:
+        description: Its Vector pod runs but nothing reaches VictoriaLogs. The pod's own log says why.
+        summary: "{{ $labels.node }} has sent no logs for an hour"
     - alert: VictoriaLogsReadOnly
       expr: vl_storage_is_read_only{job="victoria-logs"} == 1
       for: 5m
