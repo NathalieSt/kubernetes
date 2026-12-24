@@ -16,7 +16,7 @@ spec:
   template:
     metadata:
       annotations:
-        internal-gateway.nathalie-stiefsohn.eu/sidecar: 82054d5c0d44c0cc8100d74f0a60fa1aba5c2a07b6c0e51bfacb1532d55395d7
+        internal-gateway.nathalie-stiefsohn.eu/sidecar: f40130c0fd27016ba294dd45c65d7dc85a70257bbd82fe772b7a38c45dd2c1fc
       labels:
         app.kubernetes.io/name: internal-gateway-secondary
         app.kubernetes.io/version: v3.7.17

@@ -339,6 +339,13 @@ data:
           service: seerr
           middlewares:
           - authelia
+        software-store:
+          rule: Host(`software-store.netbird.nathalie-stiefsohn.eu`)
+          entryPoints:
+          - websecure
+          service: software-store
+          middlewares:
+          - authelia
         sonarr:
           rule: Host(`sonarr.netbird.nathalie-stiefsohn.eu`)
           entryPoints:
@@ -578,6 +585,10 @@ data:
           loadBalancer:
             servers:
             - url: http://seerr.jellyfin.svc.cluster.local:5055
+        software-store:
+          loadBalancer:
+            servers:
+            - url: http://software-store.software-store.svc.cluster.local:8080
         sonarr:
           loadBalancer:
             servers:

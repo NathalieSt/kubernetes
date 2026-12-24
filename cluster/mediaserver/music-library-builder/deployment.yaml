@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: music-library-builder
-    app.kubernetes.io/version: fa6b1e1
+    app.kubernetes.io/version: af70065
   name: music-library-builder
 spec:
   replicas: 1
@@ -15,7 +15,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: music-library-builder
-        app.kubernetes.io/version: fa6b1e1
+        app.kubernetes.io/version: af70065
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
@@ -39,7 +39,7 @@ spec:
         - svc.cluster.local
         - cluster.local
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/music-library-builder:fa6b1e1@sha256:506beac84dafc7f422c444e08354b3697ed0dafd30743fa9466d079b386d6669
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/music-library-builder:af70065@sha256:6f15a859081a7571f333b442a6095da5898615079e0b210254c78746714bc62f
         name: music-library-builder
         ports:
         - containerPort: 8140

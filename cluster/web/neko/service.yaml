@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: neko
-    app.kubernetes.io/version: c0cef9e
+    app.kubernetes.io/version: 891ceb3
   name: neko
 spec:
   selector:

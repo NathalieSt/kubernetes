@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: homelab-docs
-    app.kubernetes.io/version: 5e7b2c5
+    app.kubernetes.io/version: "0858855"
   name: homelab-docs
 spec:
   replicas: 1
@@ -15,7 +15,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: homelab-docs
-        app.kubernetes.io/version: 5e7b2c5
+        app.kubernetes.io/version: "0858855"
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
@@ -28,7 +28,7 @@ spec:
         - /etc/nginx/nginx.conf
         - -g
         - daemon off;
-        image: code.netbird.nathalie-stiefsohn.eu/my-homelab/homelab-docs:5e7b2c5@sha256:074761d5547d4af84e1a8fb9c768dfbdf3bab6318e55c312cc7cdef66ae6f9c6
+        image: code.netbird.nathalie-stiefsohn.eu/my-homelab/homelab-docs:0858855@sha256:ed5c869fa4f7d43986f8614bc928be9a492650bf29f2c1ab00771d2d57eb2690
         name: homelab-docs
         ports:
         - containerPort: 8080

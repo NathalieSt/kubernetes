@@ -813,6 +813,17 @@ data:
           "leavesBy": "gluetun-proxy"
         },
         {
+          "generator": "software-store",
+          "namespace": "software-store",
+          "group": "platform",
+          "about": "Our own apps: browser extensions, Android, desktop",
+          "url": "https://software-store.netbird.nathalie-stiefsohn.eu",
+          "entry": "guard",
+          "sleeps": false,
+          "sendsBackup": false,
+          "usesCistern": false
+        },
+        {
           "generator": "sonarr",
           "namespace": "jellyfin",
           "group": "downloads",

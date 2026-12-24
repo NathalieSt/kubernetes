@@ -45,6 +45,7 @@ spec:
   - release-search
   - sabnzbd
   - requests
+  - software-store
   - sonarr
   - start-page
   - pdf
