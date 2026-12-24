@@ -889,7 +889,7 @@ data:
           "key": "monitoring-dashboard",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/monitoring-dashboard",
-          "version": "9402dc3@sha256:a5d91686e27bd0d29b5eefce86b259b506355d3ea61a27f03007668650081d04",
+          "version": "efd512e@sha256:1546c431f8a2f735684ea03aed2fe88eccb7e4e5ba4cecf5060dcb02ed205f97",
           "file": "versions/monitoring.json",
           "inVersionsFile": true,
           "generators": [
@@ -1132,7 +1132,7 @@ data:
           "key": "homelab-docs",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/homelab-docs",
-          "version": "bd11e19@sha256:a396e8bbb2f673bfbb2c56898009dc8530ef375f585d42938c9d7f233a412a61",
+          "version": "4ec9749@sha256:9924bc4ea395751fef3d2bc3139835fc2d99726469ae88f30d6d6f9e53f3d8ba",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
