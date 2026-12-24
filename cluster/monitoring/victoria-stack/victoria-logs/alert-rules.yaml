@@ -26,6 +26,15 @@ spec:
       annotations:
         description: Its Vector pod runs but nothing reaches VictoriaLogs. The pod's own log says why.
         summary: "{{ $labels.node }} has sent no logs for an hour"
+    - alert: VectorCappingLogs
+      expr: sum by (key) (increase(vector_events_discarded_total{component_id="cap_container"}[15m])) > 0
+      for: 15m
+      labels:
+        severity: warning
+        topic: alerts-monitoring
+      annotations:
+        description: Vector drops what is over that, so its log has gaps. Usually a retry loop on something that is down; the lines that were kept say on what. The key is namespace/pod/container.
+        summary: "{{ $labels.key }} logs more than 1200 lines a minute"
     - alert: VictoriaLogsReadOnly
       expr: vl_storage_is_read_only{job="victoria-logs"} == 1
       for: 5m

@@ -154,10 +154,43 @@ data:
         condition: |
           !(.kubernetes.container_name == "kube-proxy" || .kubernetes.container_name == "kube-apiserver" || .kubernetes.container_name == "coredns" && contains!(.message, "health"))
 
+      # Lines that say only "still fine", from programs with no setting of their own for it. Each needs
+      # a success in the line, so a probe or poll that fails is kept.
+      drop_routine:
+        type: filter
+        inputs:
+          - drop_noisy_logs
+        condition: |
+          line = string(.message) ?? ""
+          container = string(.kubernetes.container_name) ?? ""
+          routine = false
+
+          # The kubelet's and blackbox-exporter's probes, in any access log.
+          if contains(line, "kube-probe/") || contains(line, "Blackbox-Exporter/") {
+            routine = match(line, r'" [23]\d\d |status_code\S*=\S*200') || container == "radicale"
+          } else if container == "radicale" {
+            routine = match(line, r'GET response status for ./(\.web/)?. in .*: (200 OK|302 Found)')
+          } else if container == "karakeep" {
+            routine = match(line, r'<-- GET /api/health$|--> GET /api/health \S*200')
+          } else if container == "anki-sync" {
+            routine = contains(line, "\"/health\"") && ends_with(line, "200")
+          } else if container == "forgejo" {
+            # The runners reporting on a job, once a second each, and the health check.
+            routine = ends_with(line, "PING DATABASE pgx") ||
+              match(line, r'router: completed (POST /api/actions/runner\.v1\.RunnerService/\w+|GET /api/healthz|GET /metrics) for \S+ 200 OK')
+          } else if container == "blackbox-exporter" {
+            # probe_success holds the result, and the line before "Probe failed" the reason.
+            routine = match(line, r'msg="(Not following redirect|Probe failed)"')
+          } else if .kubernetes.pod_namespace == "flux-system" {
+            # What waits and why is on the Kustomization itself.
+            routine = match(string(.msg) ?? "", r'^(Dependencies do not meet ready condition|no changes since last reconcil|discarding event, no alerts found)')
+          }
+          !routine
+
       normalize_level:
         type: remap
         inputs:
-          - drop_noisy_logs
+          - drop_routine
         source: |
           # Normalize log level from severity or level
           if exists(.severity) {
@@ -228,6 +261,18 @@ data:
             .msg = truncate!(msg, max_len, "...Truncated")
           }
 
+      # Tight retry loops: AudioMuse wrote 627,000 lines an hour with its database down; a healthy
+      # container writes 150 a minute at most. The audit streams bypass it. Alert: VectorCappingLogs.
+      cap_container:
+        type: throttle
+        inputs:
+          - truncate_messages
+        key_field: "{{ namespace }}/{{ pod }}/{{ container }}"
+        threshold: 1200
+        window_secs: 60
+        internal_metrics:
+          emit_events_discarded_per_key: true
+
       # One line per event, readable as it is, and the fields worth selecting by. A stream per
       # server: `{namespace="k3s-audit"}`.
       k3s_audit:
@@ -282,7 +327,7 @@ data:
       vlogs:
         type: elasticsearch
         inputs:
-          - truncate_messages
+          - cap_container
           - k3s_audit
           - vault_audit
         endpoints:

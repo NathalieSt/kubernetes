@@ -13,7 +13,7 @@ spec:
   template:
     metadata:
       annotations:
-        homelab/vector-config-hash: d5d685e05450f4f8
+        homelab/vector-config-hash: 3b71ca4998c40f8a
       labels:
         app.kubernetes.io/name: vector
         app.kubernetes.io/version: 0.62.0-alpine

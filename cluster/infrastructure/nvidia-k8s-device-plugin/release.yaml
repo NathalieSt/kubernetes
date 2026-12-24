@@ -16,5 +16,10 @@ spec:
   values:
     gfd:
       enabled: true
+    nfd:
+      worker:
+        config:
+          core:
+            sleepInterval: 10m
   driftDetection:
     mode: warn
