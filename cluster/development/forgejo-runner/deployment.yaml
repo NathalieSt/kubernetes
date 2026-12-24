@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: forgejo-runner
-    app.kubernetes.io/version: 13.2.1
+    app.kubernetes.io/version: 13.3.0
   name: forgejo-runner
 spec:
   replicas: 1
@@ -15,7 +15,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: forgejo-runner
-        app.kubernetes.io/version: 13.2.1
+        app.kubernetes.io/version: 13.3.0
     spec:
       initContainers:
       - command:
@@ -96,7 +96,7 @@ spec:
           EOF
 
           exec forgejo-runner daemon --config /data/config.yml
-        image: code.forgejo.org/forgejo/runner:13.2.1@sha256:568cea8c15ddc01fc8f330124892f572af7db37fa28344a2c1914405793bf61d
+        image: code.forgejo.org/forgejo/runner:13.3.0@sha256:99467ac759767c1e47088d766dc452d70a64cd737b077e9a374cf97927c2f015
         name: forgejo-runner
         volumeMounts:
         - mountPath: /data
