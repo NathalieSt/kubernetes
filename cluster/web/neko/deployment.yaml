@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: neko
-    app.kubernetes.io/version: c0cef9e
+    app.kubernetes.io/version: 891ceb3
   name: neko
 spec:
   replicas: 1
@@ -19,7 +19,7 @@ spec:
         homelab/neko-browser-config-hash: bd76313b7441c797
       labels:
         app.kubernetes.io/name: neko
-        app.kubernetes.io/version: c0cef9e
+        app.kubernetes.io/version: 891ceb3
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
@@ -124,7 +124,7 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/neko-helium:c0cef9e@sha256:03191082c3aca7e6ec1fb8dc12943765019c2297fd016042076ccd0e13a7566f
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/neko-helium:891ceb3@sha256:a1234c312495f59dd2a97513fed99f155ab27af8e17ec7ec6ed5176680ae4b8e
         name: neko
         ports:
         - containerPort: 8080

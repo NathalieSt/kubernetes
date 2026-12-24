@@ -618,6 +618,13 @@ data:
           abbr: ps
           namespace: password-manager
           app: password-server
+      - software-store:
+          href: https://software-store.netbird.nathalie-stiefsohn.eu
+          icon: mdi-storefront
+          description: "Our own apps: browser extensions, Android, desktop"
+          abbr: ss
+          namespace: software-store
+          app: software-store
       - start-page:
           href: https://start-page.netbird.nathalie-stiefsohn.eu
           icon: mdi-castle

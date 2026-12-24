@@ -173,6 +173,10 @@ spec:
   - to:
     - namespaceSelector:
         matchLabels:
+          kubernetes.io/metadata.name: software-store
+  - to:
+    - namespaceSelector:
+        matchLabels:
           kubernetes.io/metadata.name: start-page
   - to:
     - namespaceSelector:

@@ -14,7 +14,7 @@ spec:
   template:
     metadata:
       annotations:
-        homelab/homepage-config-hash: b8a0021365f680c7
+        homelab/homepage-config-hash: 7569644e7d6aa95e
       labels:
         app.kubernetes.io/name: homepage
         app.kubernetes.io/version: v2.10.0

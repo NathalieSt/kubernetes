@@ -320,6 +320,9 @@ spec:
     name: seerr
     namespace: flux-system
   - kind: Kustomization
+    name: software-store
+    namespace: flux-system
+  - kind: Kustomization
     name: sonarr
     namespace: flux-system
   - kind: Kustomization

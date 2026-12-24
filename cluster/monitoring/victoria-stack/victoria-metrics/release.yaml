@@ -1111,6 +1111,12 @@ spec:
                 probe_namespace: jellyfin
                 scale_to_zero: "false"
             - targets:
+              - http://software-store.software-store.svc.cluster.local:8080/
+              labels:
+                probe_name: software-store
+                probe_namespace: software-store
+                scale_to_zero: "false"
+            - targets:
               - http://sonarr.jellyfin.svc.cluster.local:8989/
               labels:
                 probe_name: sonarr

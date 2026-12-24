@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: homelab-docs
-    app.kubernetes.io/version: 5e7b2c5
+    app.kubernetes.io/version: "0858855"
   name: homelab-docs
 spec:
   selector:

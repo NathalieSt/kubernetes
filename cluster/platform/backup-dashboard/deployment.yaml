@@ -19,7 +19,7 @@ spec:
       - name: forgejo-registry-secret
       serviceAccountName: backup-dashboard
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:2ce33e4@sha256:8ff608c9c96396b70d3bd17b15bd36677869e3b1c58ecb033bd9781d2ac6ab42
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/backup-dashboard:b30aa96@sha256:2afa819dd97115a325b5b74c750f22f4a8c29affdce989c67583fe58feeb60b4
         name: backup-dashboard
         ports:
         - containerPort: 8080

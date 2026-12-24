@@ -160,6 +160,29 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: software-store
+  namespace: flux-system
+spec:
+  interval: 24h
+  retryInterval: 2m
+  targetNamespace: software-store
+  sourceRef:
+    kind: GitRepository
+    name: manifests
+  path: ./cluster/platform/software-store
+  prune: true
+  wait: true
+  timeout: 10m
+  dependsOn:
+  - name: namespaces
+  - name: flux-rbac
+  - name: forgejo
+  - name: reflector
+  serviceAccountName: flux-software-store
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: start-page
   namespace: flux-system
 spec:

@@ -187,6 +187,9 @@ data:
         - sabnzbd.netbird.nathalie-stiefsohn.eu
         policy: one_factor
       - domain:
+        - software-store.netbird.nathalie-stiefsohn.eu
+        policy: one_factor
+      - domain:
         - sonarr.netbird.nathalie-stiefsohn.eu
         policy: one_factor
       - domain:

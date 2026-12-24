@@ -465,6 +465,20 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: cluster-console-operate
+  namespace: software-store
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-console-operate
+subjects:
+- kind: ServiceAccount
+  name: cluster-console
+  namespace: cluster-console
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cluster-console-operate
   namespace: start-page
 roleRef:
   apiGroup: rbac.authorization.k8s.io
