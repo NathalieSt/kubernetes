@@ -1055,7 +1055,7 @@ data:
           "key": "price-tracker",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker",
-          "version": "17183a7@sha256:c4b1115ee5e4e426e35863e8e67a199738ed5bcf2528fff3c3a6afacea2be83d",
+          "version": "130d8d5@sha256:3e29f0f7dc011144340eca50608d8fe7524ab74a4864b54a96ac17149e3e9a74",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
