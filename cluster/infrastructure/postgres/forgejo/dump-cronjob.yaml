@@ -40,9 +40,10 @@ spec:
                 -l "cnpg.io/cluster=$CLUSTER,cnpg.io/instanceRole=primary")
               [ -n "$pod" ] || { echo "no primary of $CLUSTER is running"; exit 1; }
 
-              # O_DIRECT: on raspberry-pi-5-2's 6.12 kernel the NFS page cache filled the 256Mi limit and
-              # the pod was OOM-killed (2026-10-14 to -16); direct writes peak at 8 MB.
-              kubectl -n "$NAMESPACE" exec "$pod" -c postgres -- pg_dumpall --clean --if-exists |
+              # O_DIRECT keeps the NFS page cache out of the memory limit. The sleep: exec drops what a slow
+              # reader has not taken yet when the command ends, and still exits 0. Both: platform/backups.
+              kubectl -n "$NAMESPACE" exec "$pod" -c postgres -- \
+                sh -c 'pg_dumpall --clean --if-exists && sleep 30' |
                 dd of="$part" bs=1M iflag=fullblock oflag=direct 2>/dev/null
 
               # pg_dumpall's own last line: a stream that ended early does not have it.

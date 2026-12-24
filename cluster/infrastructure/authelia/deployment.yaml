@@ -16,7 +16,7 @@ spec:
   template:
     metadata:
       annotations:
-        homelab/authelia-config-hash: 7672f7bd73aa059f
+        homelab/authelia-config-hash: 19e1a9464799f623
       labels:
         app.kubernetes.io/name: authelia
         app.kubernetes.io/version: 4.39.28

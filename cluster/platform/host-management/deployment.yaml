@@ -225,6 +225,10 @@ spec:
         configMap:
           name: host-management-salt-states
           items:
+          - key: harden__audit-policy.yaml
+            path: harden/audit-policy.yaml
+          - key: harden__audit.sls
+            path: harden/audit.sls
           - key: harden__init.sls
             path: harden/init.sls
           - key: harden__seccomp.sls

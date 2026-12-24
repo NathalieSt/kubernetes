@@ -7,6 +7,7 @@ resources:
 - vault-secret.yaml
 - dockerfiles-configmap.yaml
 - network-policy.yaml
+- egress-network-policy.yaml
 - deployment.yaml
 - scaled-object.yaml
 - deployment-1.yaml

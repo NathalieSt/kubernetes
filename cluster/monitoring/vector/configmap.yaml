@@ -34,14 +34,77 @@ data:
         # ${...} out of this file entirely. Verified against 0.58.0 both ways.
         timezone: local
         type: kubernetes_logs
+
+      # The API server's audit log, which only the k3s servers write (the harden.audit Salt state).
+      # Elsewhere the glob matches nothing.
+      k3s_audit_in:
+        type: file
+        include:
+          - /var/log/k3s-audit/audit.log
+        glob_minimum_cooldown_ms: 60000
+
     # -------------------------------------------------
     # TRANSFORMS - filter / sample / prune
     # -------------------------------------------------
     transforms:
+      # Vault's audit entries are the JSON lines of its stdout; its own log is plain text. Merged like
+      # any other JSON line, every secret's field name would become a column in VictoriaLogs.
+      vault_split:
+        type: route
+        inputs:
+          - k8s_in
+        route:
+          audit: |
+            .kubernetes.pod_namespace == "vault" && .kubernetes.container_name == "vault" && starts_with(string(.message) ?? "", "{")
+
+      # `{namespace="vault-audit"}`: one line per request. Left out are the request half of each pair
+      # and the operator's own successful reads and renewals, 99 % of it; another client is kept.
+      vault_audit:
+        type: remap
+        inputs:
+          - vault_split.audit
+        drop_on_abort: true
+        source: |
+          at = .timestamp
+          node = string(.kubernetes.pod_node_name) ?? ""
+          pod = string(.kubernetes.pod_name) ?? ""
+          event, err = parse_json(.message)
+          if err != null {
+            event = {"type": "response", "error": "audit entry could not be read"}
+          }
+          if event.type == "request" { abort }
+          user = to_string(event.auth.display_name) ?? ""
+          role = to_string(event.auth.metadata.role) ?? ""
+          operation = to_string(event.request.operation) ?? ""
+          path = to_string(event.request.path) ?? ""
+          failure = to_string(event.error) ?? ""
+          if failure == "" && exists(event.response.data.error) { failure = "refused" }
+          agent = to_string(event.request.headers."user-agent"[0]) ?? ""
+          routine = (operation == "read" && starts_with(path, "kvv2/data/")) || path == "auth/token/renew-self"
+          if routine && failure == "" && role != "" && starts_with(agent, "vso/") { abort }
+          outcome = "ok"
+          if failure != "" { outcome = "failed" }
+          . = {
+            "timestamp": at,
+            "namespace": "vault-audit",
+            "pod": pod,
+            "container": "vault",
+            "node": node,
+            "user": user,
+            "role": role,
+            "operation": operation,
+            "path": path,
+            "outcome": outcome,
+            "error": failure,
+            "source_ip": to_string(event.request.remote_address) ?? "",
+            "user_agent": agent,
+            "msg": user + " " + operation + " " + path + " " + outcome
+          }
+
       parse_message:
         type: remap
         inputs:
-          - k8s_in
+          - vault_split._unmatched
         source: |
           # Try parsing message as JSON
           parsed, err = parse_json(.message)
@@ -165,6 +228,44 @@ data:
             .msg = truncate!(msg, max_len, "...Truncated")
           }
 
+      # One line per event, readable as it is, and the fields worth selecting by. A stream per
+      # server: `{namespace="k3s-audit"}`.
+      k3s_audit:
+        type: remap
+        inputs:
+          - k3s_audit_in
+        drop_on_abort: true
+        source: |
+          event, err = parse_json(.message)
+          if err != null { abort }
+          user = to_string(event.user.username) ?? ""
+          acting_as = to_string(event.impersonatedUser.username) ?? ""
+          verb = to_string(event.verb) ?? ""
+          resource = to_string(event.objectRef.resource) ?? ""
+          subresource = to_string(event.objectRef.subresource) ?? ""
+          if subresource != "" { resource = resource + "/" + subresource }
+          object_namespace = to_string(event.objectRef.namespace) ?? ""
+          object_name = to_string(event.objectRef.name) ?? ""
+          code = to_string(event.responseStatus.code) ?? ""
+          source_ip = to_string(event.sourceIPs[0]) ?? ""
+          . = {
+            "timestamp": event.stageTimestamp,
+            "namespace": "k3s-audit",
+            "pod": "",
+            "container": "kube-apiserver",
+            "node": get_env_var("VECTOR_SELF_NODE_NAME") ?? "",
+            "user": user,
+            "acting_as": acting_as,
+            "verb": verb,
+            "resource": resource,
+            "object_namespace": object_namespace,
+            "object_name": object_name,
+            "code": code,
+            "source_ip": source_ip,
+            "user_agent": to_string(event.userAgent) ?? "",
+            "msg": user + " " + verb + " " + resource + " " + object_namespace + "/" + object_name + " " + code
+          }
+
     # -------------------------------------------------
     # SINK - VictoriaLogs (via Elasticsearch-compatible insert API)
     # -------------------------------------------------
@@ -182,12 +283,20 @@ data:
         type: elasticsearch
         inputs:
           - truncate_messages
+          - k3s_audit
+          - vault_audit
         endpoints:
           - http://victoria-logs.victoria-logs.svc.cluster.local:9428/insert/elasticsearch/
         api_version: v8
         compression: gzip
         healthcheck:
           enabled: false
+        # Unset, the wait grows to an hour, so the agents stay silent that long after VictoriaLogs is
+        # back. Both are needed: with either one alone the wait still grew (timed on 0.62.0).
+        distribution:
+          retry_max_duration_secs: 60
+        request:
+          retry_max_duration_secs: 60
         query:
           _msg_field: msg
           _time_field: timestamp
