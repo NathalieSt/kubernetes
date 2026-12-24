@@ -10,4 +10,5 @@ resources:
 - repo.yaml
 - release.yaml
 - network-policy.yaml
+- egress-network-policy.yaml
 - k8up-schedule.yaml

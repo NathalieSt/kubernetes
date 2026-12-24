@@ -8,4 +8,6 @@ resources:
 - chart.yaml
 - release.yaml
 - network-policy.yaml
+- egress-network-policy.yaml
+- egress-cilium-network-policy.yaml
 - alert-rules.yaml
