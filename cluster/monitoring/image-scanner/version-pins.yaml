@@ -1033,7 +1033,7 @@ data:
           "key": "password-manager",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/password-manager",
-          "version": "6e0d5b3@sha256:dfbf2c9fd72473b1d406b49eb5fa498fdc2b8a73d2a95dfadee4a1545e53d0b1",
+          "version": "ba3f9b3@sha256:f87f55eb5b892a097801b2e705c97e46862cecd3900e85def23ff728fd01acda",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -1044,7 +1044,7 @@ data:
           "key": "password-server",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/password-server",
-          "version": "6e0d5b3@sha256:191a6e259e9a54f15d4a54765502a641ffd763cc9ee46a7c36810d42cb8cab69",
+          "version": "ba3f9b3@sha256:59f03427bdfa7d756c5171e7f801d444fa955bda8696114b5b63c4355f90bffc",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -1055,7 +1055,7 @@ data:
           "key": "price-tracker",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker",
-          "version": "e0db6ae@sha256:e648e7f96160252fff7e117029bbecff294ab2f5734533cb1f6c6535165d0c9b",
+          "version": "2dc9ed8@sha256:56ad2ffcee350012e998be57fe78d5592af20ac6614bda8cd6fb71f92bc5afa9",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
