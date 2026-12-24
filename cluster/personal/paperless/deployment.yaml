@@ -125,6 +125,8 @@ spec:
           value: Europe/Vienna
         - name: PAPERLESS_URL
           value: https://paperless.netbird.nathalie-stiefsohn.eu
+        - name: PAPERLESS_ALLOWED_HOSTS
+          value: paperless.paperless.svc.cluster.local
         - name: PAPERLESS_SECRET_KEY
           valueFrom:
             secretKeyRef:

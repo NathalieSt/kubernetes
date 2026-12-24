@@ -889,7 +889,7 @@ data:
           "key": "monitoring-dashboard",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/monitoring-dashboard",
-          "version": "efd512e@sha256:1546c431f8a2f735684ea03aed2fe88eccb7e4e5ba4cecf5060dcb02ed205f97",
+          "version": "5032da8@sha256:6c7c7658b6e78291e66ed2cd2480c8a83d20b768004be41398204d17b406ab99",
           "file": "versions/monitoring.json",
           "inVersionsFile": true,
           "generators": [
@@ -1033,7 +1033,7 @@ data:
           "key": "password-manager",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/password-manager",
-          "version": "f79a99f@sha256:dfbf2c9fd72473b1d406b49eb5fa498fdc2b8a73d2a95dfadee4a1545e53d0b1",
+          "version": "6e0d5b3@sha256:dfbf2c9fd72473b1d406b49eb5fa498fdc2b8a73d2a95dfadee4a1545e53d0b1",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -1044,7 +1044,7 @@ data:
           "key": "password-server",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/password-server",
-          "version": "f79a99f@sha256:5579ba9b9bc580952b400f357f41e146efa17a3ce66068cc916372627ac55baf",
+          "version": "6e0d5b3@sha256:191a6e259e9a54f15d4a54765502a641ffd763cc9ee46a7c36810d42cb8cab69",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -1055,7 +1055,7 @@ data:
           "key": "price-tracker",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker",
-          "version": "2860d8e@sha256:416d650b071520f607b6bcd5ff9c5e53020a523f1f8178b54e30e0fc2211efb0",
+          "version": "e0db6ae@sha256:e648e7f96160252fff7e117029bbecff294ab2f5734533cb1f6c6535165d0c9b",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -1132,7 +1132,7 @@ data:
           "key": "homelab-docs",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/homelab-docs",
-          "version": "4ec9749@sha256:9924bc4ea395751fef3d2bc3139835fc2d99726469ae88f30d6d6f9e53f3d8ba",
+          "version": "5e7b2c5@sha256:074761d5547d4af84e1a8fb9c768dfbdf3bab6318e55c312cc7cdef66ae6f9c6",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [

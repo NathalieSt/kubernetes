@@ -13,5 +13,10 @@ spec:
   install:
     remediation:
       retries: 3
+  values:
+    worker:
+      config:
+        core:
+          sleepInterval: 10m
   driftDetection:
     mode: warn

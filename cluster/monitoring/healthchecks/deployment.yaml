@@ -314,6 +314,12 @@ spec:
           value: "True"
         - name: UWSGI_PROCESSES
           value: "2"
+        - name: UWSGI_DISABLE_LOGGING
+          value: "true"
+        - name: UWSGI_LOG_4XX
+          value: "true"
+        - name: UWSGI_LOG_5XX
+          value: "true"
         resources:
           requests:
             cpu: 25m
