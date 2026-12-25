@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: host-management
-    app.kubernetes.io/version: 022465e
+    app.kubernetes.io/version: d849ea9
   name: host-management
 spec:
   selector:

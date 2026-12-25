@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: fermentation-tracker
-    app.kubernetes.io/version: ca4b991
+    app.kubernetes.io/version: e70c018
   name: fermentation-tracker
 spec:
   selector:

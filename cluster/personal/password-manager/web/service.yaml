@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: password-manager
-    app.kubernetes.io/version: 1aabfaf
+    app.kubernetes.io/version: ef96f24
   name: password-manager
 spec:
   selector:

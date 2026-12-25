@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: diary
-    app.kubernetes.io/version: 4c4b301
+    app.kubernetes.io/version: 1bcabf9
   name: diary
 spec:
   replicas: 1
@@ -17,7 +17,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: diary
-        app.kubernetes.io/version: 4c4b301
+        app.kubernetes.io/version: 1bcabf9
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
@@ -34,7 +34,7 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/diary:4c4b301@sha256:1be15ebcb57dd6b18fd633698ffbb7a0e7716afe46aab7e35c8cf69b3e7d0229
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/diary:1bcabf9@sha256:1456f32fbdb0dbaee9384d802ec92551108fc6323e499b1ea407e9eb8e386fb5
         name: diary
         ports:
         - containerPort: 8080
