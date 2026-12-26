@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: software-store
-    app.kubernetes.io/version: 885dcee
+    app.kubernetes.io/version: d51d2a6
   name: software-store
 spec:
   selector:

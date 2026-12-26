@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: cluster-console
-    app.kubernetes.io/version: a3c2012
+    app.kubernetes.io/version: 4c56fe5
   name: cluster-console
 spec:
   selector:

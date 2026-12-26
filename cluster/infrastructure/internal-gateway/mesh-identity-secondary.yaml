@@ -30,6 +30,7 @@ spec:
   - cluster-console
   - device-configuration-manager
   - fdroid
+  - fitness-app
   - gameyfin
   - host-management
   - karakeep

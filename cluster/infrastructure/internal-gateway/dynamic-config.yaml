@@ -110,6 +110,13 @@ data:
           service: fermentation-tracker
           middlewares:
           - authelia
+        fitness-app:
+          rule: Host(`fitness-app.netbird.nathalie-stiefsohn.eu`)
+          entryPoints:
+          - websecure
+          service: fitness-app
+          middlewares:
+          - authelia
         forgejo:
           rule: Host(`code.netbird.nathalie-stiefsohn.eu`)
           entryPoints:
@@ -248,6 +255,7 @@ data:
           service: neko
           middlewares:
           - authelia
+          - waking
         ntfy:
           rule: Host(`ntfy.netbird.nathalie-stiefsohn.eu`)
           entryPoints:
@@ -445,6 +453,10 @@ data:
           loadBalancer:
             servers:
             - url: http://fermentation-tracker.fermentation-tracker.svc.cluster.local:8080
+        fitness-app:
+          loadBalancer:
+            servers:
+            - url: http://fitness-app.fitness-app.svc.cluster.local:8080
         forgejo:
           loadBalancer:
             servers:

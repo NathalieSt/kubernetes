@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: vim-trainer
-    app.kubernetes.io/version: 6f945ea
+    app.kubernetes.io/version: b5d45c5
   name: vim-trainer
 spec:
   replicas: 1
@@ -17,7 +17,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: vim-trainer
-        app.kubernetes.io/version: 6f945ea
+        app.kubernetes.io/version: b5d45c5
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
@@ -36,7 +36,7 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/vim-trainer:6f945ea@sha256:511354e8f7e15ac6a285e89f387e95c7484ab4ca787d86021190afcc57290024
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/vim-trainer:b5d45c5@sha256:8975ecd4a06b85f26bd0435b1822dcd35bd8221dabd5d35587495ea9f361b666
         name: vim-trainer
         ports:
         - containerPort: 3000

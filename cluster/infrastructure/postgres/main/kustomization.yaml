@@ -13,6 +13,7 @@ resources:
 - ntfy-db.yaml
 - glitchtip-db.yaml
 - fermentation-tracker-db.yaml
+- fitness-app-db.yaml
 - device-configuration-manager-db.yaml
 - password-server-db.yaml
 - price-tracker-db.yaml

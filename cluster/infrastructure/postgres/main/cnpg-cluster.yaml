@@ -69,6 +69,11 @@ spec:
       login: true
       passwordSecret:
         name: fermentation-tracker-db-role
+    - name: fitness-app
+      ensure: present
+      login: true
+      passwordSecret:
+        name: fitness-app-db-role
     - name: device-configuration-manager
       ensure: present
       login: true

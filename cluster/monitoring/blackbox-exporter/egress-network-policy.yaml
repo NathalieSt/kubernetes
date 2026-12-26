@@ -65,6 +65,10 @@ spec:
   - to:
     - namespaceSelector:
         matchLabels:
+          kubernetes.io/metadata.name: fitness-app
+  - to:
+    - namespaceSelector:
+        matchLabels:
           kubernetes.io/metadata.name: forgejo
   - to:
     - namespaceSelector:

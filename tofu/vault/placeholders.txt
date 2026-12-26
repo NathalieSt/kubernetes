@@ -16,6 +16,8 @@ code-server-git code-server username email token
 device-configuration-manager/db device-configuration-manager username=device-configuration-manager password@random
 fermentation-tracker fermentation-tracker ntfy-token mqtt-username mqtt-password
 fermentation-tracker/db fermentation-tracker username=fermentation-tracker password@random
+fitness-app fitness-app ntfy-token
+fitness-app/db fitness-app username=fitness-app password@random
 flux-notifications flux-notifications token
 gameyfin/secrets gameyfin app-key
 glitchtip/secret glitchtip secret-key
@@ -42,6 +44,7 @@ ntfy/db main-pg username=ntfy password@random
 paperless/db main-pg username=paperless password@random
 tandoor/db main-pg username=tandoor password@random
 fermentation-tracker/db main-pg username=fermentation-tracker password@random
+fitness-app/db main-pg username=fitness-app password@random
 device-configuration-manager/db main-pg username=device-configuration-manager password@random
 password-server/db main-pg username=password-server password@random
 price-tracker/db main-pg username=price-tracker password@random

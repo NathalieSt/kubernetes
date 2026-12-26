@@ -39,6 +39,7 @@ spec:
           - forgejo
           - jellyfin
           - fermentation-tracker
+          - fitness-app
           - image-scanner
           - password-manager
           - price-tracker

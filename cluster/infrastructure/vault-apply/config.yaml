@@ -194,6 +194,8 @@ data:
     device-configuration-manager/db device-configuration-manager username=device-configuration-manager password@random
     fermentation-tracker fermentation-tracker ntfy-token mqtt-username mqtt-password
     fermentation-tracker/db fermentation-tracker username=fermentation-tracker password@random
+    fitness-app fitness-app ntfy-token
+    fitness-app/db fitness-app username=fitness-app password@random
     flux-notifications flux-notifications token
     gameyfin/secrets gameyfin app-key
     glitchtip/secret glitchtip secret-key
@@ -220,6 +222,7 @@ data:
     paperless/db main-pg username=paperless password@random
     tandoor/db main-pg username=tandoor password@random
     fermentation-tracker/db main-pg username=fermentation-tracker password@random
+    fitness-app/db main-pg username=fitness-app password@random
     device-configuration-manager/db main-pg username=device-configuration-manager password@random
     password-server/db main-pg username=password-server password@random
     price-tracker/db main-pg username=price-tracker password@random
@@ -340,6 +343,10 @@ data:
             "name": "fermentation-tracker",
             "policy": "path \"kvv2/data/fermentation-tracker\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/fermentation-tracker\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/fermentation-tracker/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/fermentation-tracker/db\" {\n  capabilities = [\"read\"]\n}\n"
           },
+          "fitness-app": {
+            "name": "fitness-app",
+            "policy": "path \"kvv2/data/fitness-app\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/fitness-app\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/fitness-app/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/fitness-app/db\" {\n  capabilities = [\"read\"]\n}\n"
+          },
           "flux-notifications": {
             "name": "flux-notifications",
             "policy": "path \"kvv2/data/flux-notifications\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/flux-notifications\" {\n  capabilities = [\"read\"]\n}\n"
@@ -390,7 +397,7 @@ data:
           },
           "main-pg": {
             "name": "main-pg",
-            "policy": "path \"kvv2/data/authelia/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/authelia/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/glitchtip/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/glitchtip/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/healthchecks/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/healthchecks/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/image-scanner/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/image-scanner/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/ntfy/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/ntfy/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/paperless/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/paperless/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/tandoor/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/tandoor/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/fermentation-tracker/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/fermentation-tracker/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/device-configuration-manager/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/device-configuration-manager/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/password-server/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/password-server/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/price-tracker/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/price-tracker/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/miniflux/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/miniflux/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/audiomuseai/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/audiomuseai/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/sonarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/sonarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/radarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/radarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/lidarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/lidarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/prowlarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/prowlarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/bazarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/bazarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/seerr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/seerr/db\" {\n  capabilities = [\"read\"]\n}\n"
+            "policy": "path \"kvv2/data/authelia/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/authelia/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/glitchtip/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/glitchtip/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/healthchecks/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/healthchecks/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/image-scanner/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/image-scanner/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/ntfy/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/ntfy/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/paperless/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/paperless/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/tandoor/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/tandoor/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/fermentation-tracker/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/fermentation-tracker/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/fitness-app/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/fitness-app/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/device-configuration-manager/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/device-configuration-manager/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/password-server/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/password-server/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/price-tracker/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/price-tracker/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/miniflux/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/miniflux/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/audiomuseai/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/audiomuseai/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/sonarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/sonarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/radarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/radarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/lidarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/lidarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/prowlarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/prowlarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/bazarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/bazarr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/data/seerr/db\" {\n  capabilities = [\"read\"]\n}\n\npath \"kvv2/metadata/seerr/db\" {\n  capabilities = [\"read\"]\n}\n"
           },
           "miniflux": {
             "name": "miniflux",
@@ -602,6 +609,21 @@ data:
             "audience": "vault",
             "token_policies": [
               "${vault_policy.fermentation-tracker.name}"
+            ],
+            "token_ttl": 600
+          },
+          "fitness-app": {
+            "backend": "kubernetes",
+            "role_name": "fitness-app",
+            "bound_service_account_names": [
+              "fitness-app-vault-serviceaccount"
+            ],
+            "bound_service_account_namespaces": [
+              "fitness-app"
+            ],
+            "audience": "vault",
+            "token_policies": [
+              "${vault_policy.fitness-app.name}"
             ],
             "token_ttl": 600
           },
@@ -1191,6 +1213,18 @@ data:
           }
         },
         {
+          "from": "vault_kv_secret_v2.fitness-app_fitness-app",
+          "lifecycle": {
+            "destroy": false
+          }
+        },
+        {
+          "from": "vault_kv_secret_v2.fitness-app_fitness-app_db",
+          "lifecycle": {
+            "destroy": false
+          }
+        },
+        {
           "from": "vault_kv_secret_v2.flux-notifications_flux-notifications",
           "lifecycle": {
             "destroy": false
@@ -1336,6 +1370,12 @@ data:
         },
         {
           "from": "vault_kv_secret_v2.main-pg_fermentation-tracker_db",
+          "lifecycle": {
+            "destroy": false
+          }
+        },
+        {
+          "from": "vault_kv_secret_v2.main-pg_fitness-app_db",
           "lifecycle": {
             "destroy": false
           }

@@ -901,6 +901,12 @@ spec:
                 probe_namespace: fermentation-tracker
                 scale_to_zero: "false"
             - targets:
+              - http://fitness-app.fitness-app.svc.cluster.local:8080/
+              labels:
+                probe_name: fitness-app
+                probe_namespace: fitness-app
+                scale_to_zero: "false"
+            - targets:
               - http://forgejo-http.forgejo.svc.cluster.local:3000/
               labels:
                 probe_name: forgejo
@@ -1336,6 +1342,34 @@ spec:
               target_label: namespace
             - target_label: job
               replacement: fermentation-tracker
+          - job_name: fitness-app
+            metrics_path: /metrics
+            scheme: http
+            kubernetes_sd_configs:
+            - role: pod
+              namespaces:
+                names:
+                - fitness-app
+            relabel_configs:
+            - source_labels:
+              - __meta_kubernetes_pod_label_app_kubernetes_io_name
+              regex: fitness-app
+              action: keep
+            - source_labels:
+              - __meta_kubernetes_pod_container_port_number
+              regex: "8080"
+              action: keep
+            - source_labels:
+              - __meta_kubernetes_pod_node_name
+              target_label: node
+            - source_labels:
+              - __meta_kubernetes_pod_name
+              target_label: pod
+            - source_labels:
+              - __meta_kubernetes_namespace
+              target_label: namespace
+            - target_label: job
+              replacement: fitness-app
           - job_name: forgejo
             metrics_path: /metrics
             scheme: http
