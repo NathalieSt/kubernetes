@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: software-store
-    app.kubernetes.io/version: d51d2a6
+    app.kubernetes.io/version: 8c592c3
   name: software-store
 spec:
   replicas: 1
@@ -15,14 +15,14 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: software-store
-        app.kubernetes.io/version: d51d2a6
+        app.kubernetes.io/version: 8c592c3
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/software-store:d51d2a6@sha256:576e3398ab3e6bf0dc3f9981a71938f46c2f69e77c2e8244e00f8f8369b70ec5
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/software-store:8c592c3@sha256:716251bcc30bcbc94ecfaf0bd40c1c7720ea04fd56e6a7f6c2a4f734ccbcbbe6
         name: software-store
         ports:
         - containerPort: 8080
