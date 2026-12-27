@@ -1152,7 +1152,7 @@ data:
           "key": "homelab-docs",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/homelab-docs",
-          "version": "a168a75@sha256:b922b1c2657d65194b3d30a074a23988e78ae00deea4cf779aba4109d1fe1a51",
+          "version": "f50fcfe@sha256:b8065782696256697615df50e2eb5d6b9018b201f982f521dd7b815c0bf5b793",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
