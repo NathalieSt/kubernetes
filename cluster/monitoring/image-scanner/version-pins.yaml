@@ -1152,7 +1152,7 @@ data:
           "key": "homelab-docs",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/homelab-docs",
-          "version": "f50fcfe@sha256:b8065782696256697615df50e2eb5d6b9018b201f982f521dd7b815c0bf5b793",
+          "version": "a924574@sha256:d8ef302c008bb4475122125942710b63467e7d6575d3ac466f1686f15c2360fa",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
@@ -1196,7 +1196,7 @@ data:
           "key": "software-store",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/software-store",
-          "version": "d51d2a6@sha256:576e3398ab3e6bf0dc3f9981a71938f46c2f69e77c2e8244e00f8f8369b70ec5",
+          "version": "8c592c3@sha256:716251bcc30bcbc94ecfaf0bd40c1c7720ea04fd56e6a7f6c2a4f734ccbcbbe6",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
