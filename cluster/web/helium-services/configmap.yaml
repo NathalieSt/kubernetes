@@ -53,6 +53,12 @@ data:
         gzip_static on;
         gzip_types text/plain application/json "application/xml; charset=utf-8" "application/json; charset=utf-8";
 
+        # Reached through the VPN proxy, which nginx cannot speak to: socat on
+        # loopback opens the tunnel, and the TLS inside it is nginx's own.
+        upstream components.helium.computer {
+            server 127.0.0.1:8003;
+        }
+
         server {
             listen 8080;
             server_name _;
@@ -64,6 +70,13 @@ data:
             # terminating TLS on 443 itself. With the gateway in front, every web
             # store install failed as "Download interrupted".
             absolute_redirect off;
+
+            proxy_ssl_verify on;
+            # Let's Encrypt's chain is longer than the default of 1, which reads as
+            # an unknown issuer.
+            proxy_ssl_verify_depth 3;
+            proxy_ssl_server_name on;
+            proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
 
             location = / {
                 return 302 https://helium.computer;
@@ -103,8 +116,19 @@ data:
                 proxy_pass http://127.0.0.1:8001/;
             }
 
-            location /com {
-                proxy_pass http://127.0.0.1:8001/com;
+            # The browser's own components (revocation list, PKI metadata,
+            # Widevine), which upstream serves from a server of its own.
+            location = /com {
+                proxy_pass https://components.helium.computer/;
+                proxy_set_header Accept-Encoding "";
+                sub_filter_types application/json;
+                sub_filter_once off;
+                sub_filter "https://components.helium.computer/files/" "https://$host/com/files/";
+            }
+
+            location /com/files/ {
+                proxy_pass https://components.helium.computer/files/;
+                proxy_buffering off;
             }
 
             location /ubo/ {

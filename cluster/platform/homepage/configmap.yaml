@@ -381,6 +381,13 @@ data:
           abbr: ft
           namespace: fermentation-tracker
           app: fermentation-tracker
+      - fitness-app:
+          href: https://fitness-app.netbird.nathalie-stiefsohn.eu
+          icon: mdi-dumbbell
+          description: Strength training at home that adapts to you
+          abbr: fa
+          namespace: fitness-app
+          app: fitness-app
       - mail:
           href: https://mail.netbird.nathalie-stiefsohn.eu
           icon: roundcube.png

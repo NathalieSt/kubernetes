@@ -22,6 +22,7 @@ spec:
           - ntfy
           - glitchtip
           - fermentation-tracker
+          - fitness-app
           - device-configuration-manager
           - price-tracker
           - image-scanner
@@ -42,6 +43,7 @@ spec:
           - ntfy
           - glitchtip
           - fermentation-tracker
+          - fitness-app
           - device-configuration-manager
           - password-server
           - price-tracker

@@ -4,7 +4,7 @@ kind: CronJob
 metadata:
   labels:
     app.kubernetes.io/name: price-tracker-crawl
-    app.kubernetes.io/version: c5179ad
+    app.kubernetes.io/version: "1084655"
   name: price-tracker-crawl
 spec:
   schedule: 30 3 * * *
@@ -21,7 +21,7 @@ spec:
         metadata:
           labels:
             app.kubernetes.io/name: price-tracker-crawl
-            app.kubernetes.io/version: c5179ad
+            app.kubernetes.io/version: "1084655"
         spec:
           imagePullSecrets:
           - name: forgejo-registry-secret
@@ -38,7 +38,7 @@ spec:
           containers:
           - args:
             - bff/src/Crawl.res.mjs
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker:c5179ad@sha256:d260c418f0d12b9305bb07cb17cdb66ef455b42ea504cd9ba7ae014299a0c933
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker:1084655@sha256:e4865a5716db0dd630c98a79cc27b7dd2e20756660d947c12b787a7ccea98f0c
             name: price-tracker-crawl
             env:
             - name: TZ
@@ -109,7 +109,7 @@ kind: CronJob
 metadata:
   labels:
     app.kubernetes.io/name: price-tracker-crawl
-    app.kubernetes.io/version: c5179ad
+    app.kubernetes.io/version: "1084655"
   name: price-tracker-crawl-mueller
 spec:
   schedule: 0 19 * * *
@@ -126,7 +126,7 @@ spec:
         metadata:
           labels:
             app.kubernetes.io/name: price-tracker-crawl
-            app.kubernetes.io/version: c5179ad
+            app.kubernetes.io/version: "1084655"
         spec:
           imagePullSecrets:
           - name: forgejo-registry-secret
@@ -143,7 +143,7 @@ spec:
           containers:
           - args:
             - bff/src/Crawl.res.mjs
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker:c5179ad@sha256:d260c418f0d12b9305bb07cb17cdb66ef455b42ea504cd9ba7ae014299a0c933
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker:1084655@sha256:e4865a5716db0dd630c98a79cc27b7dd2e20756660d947c12b787a7ccea98f0c
             name: price-tracker-crawl
             env:
             - name: TZ
@@ -214,7 +214,7 @@ kind: CronJob
 metadata:
   labels:
     app.kubernetes.io/name: price-tracker-crawl
-    app.kubernetes.io/version: c5179ad
+    app.kubernetes.io/version: "1084655"
   name: price-tracker-crawl-dm
 spec:
   schedule: 0 1 * * 0
@@ -231,7 +231,7 @@ spec:
         metadata:
           labels:
             app.kubernetes.io/name: price-tracker-crawl
-            app.kubernetes.io/version: c5179ad
+            app.kubernetes.io/version: "1084655"
         spec:
           imagePullSecrets:
           - name: forgejo-registry-secret
@@ -248,7 +248,7 @@ spec:
           containers:
           - args:
             - bff/src/Crawl.res.mjs
-            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker:c5179ad@sha256:d260c418f0d12b9305bb07cb17cdb66ef455b42ea504cd9ba7ae014299a0c933
+            image: code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker:1084655@sha256:e4865a5716db0dd630c98a79cc27b7dd2e20756660d947c12b787a7ccea98f0c
             name: price-tracker-crawl
             env:
             - name: TZ

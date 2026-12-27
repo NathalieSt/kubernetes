@@ -16,7 +16,7 @@ spec:
   template:
     metadata:
       annotations:
-        homelab/stall-watch-hash: 57129ab6b95c716a
+        homelab/stall-watch-hash: 39a9584a8783d628
       labels:
         app.kubernetes.io/name: stall-watch
         app.kubernetes.io/version: 24.21.0-bookworm-sli

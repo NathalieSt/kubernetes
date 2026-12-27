@@ -1,0 +1,88 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/name: fitness-app
+    app.kubernetes.io/version: 129e2dc
+  name: fitness-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: fitness-app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: fitness-app
+        app.kubernetes.io/version: 129e2dc
+    spec:
+      imagePullSecrets:
+      - name: forgejo-registry-secret
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/fitness-app:129e2dc@sha256:981e690a71c0398103211614adbb2348f66f86ad4d86523f610c116d27fae009
+        name: fitness-app
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: WEB_ADDR
+          value: :8080
+        - name: TZ
+          value: Europe/Vienna
+        - name: FITNESS_APP_DATABASE_URL
+          value: postgres://postgres-rw.postgres.svc.cluster.local:5432/fitness-app
+        - name: PGUSER
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: fitness-app-db-secret
+              optional: false
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: fitness-app-db-secret
+              optional: false
+        - name: FITNESS_APP_PUBLIC_URL
+          value: https://fitness-app.netbird.nathalie-stiefsohn.eu
+        - name: FITNESS_APP_NTFY_URL
+          value: http://ntfy.ntfy.svc.cluster.local:8080/
+        - name: FITNESS_APP_NTFY_TOPIC
+          value: fitness-app
+        - name: FITNESS_APP_NTFY_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: ntfy-token
+              name: fitness-app-secret
+              optional: true
+        - name: FITNESS_APP_OIDC_AUTHORITY
+          value: https://auth.netbird.nathalie-stiefsohn.eu
+        - name: FITNESS_APP_OIDC_CLIENT_ID
+          value: fitness-app
+        resources:
+          requests:
+            cpu: 25m
+            memory: 96Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        securityContext:
+          capabilities:
+            drop:
+            - ALL
+          runAsUser: 1000
+          runAsGroup: 1000
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          periodSeconds: 10
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault

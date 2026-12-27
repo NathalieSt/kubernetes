@@ -214,6 +214,17 @@ data:
           "usesCistern": true
         },
         {
+          "generator": "fitness-app",
+          "namespace": "fitness-app",
+          "group": "personal",
+          "about": "Strength training at home that adapts to you",
+          "url": "https://fitness-app.netbird.nathalie-stiefsohn.eu",
+          "entry": "guard",
+          "sleeps": false,
+          "sendsBackup": false,
+          "usesCistern": true
+        },
+        {
           "generator": "flaresolverr",
           "namespace": "jellyfin",
           "group": "mediaserver",
@@ -581,7 +592,7 @@ data:
           "url": "https://neko.netbird.nathalie-stiefsohn.eu",
           "entry": "guard",
           "sleeps": true,
-          "wakes": "09:00 to 02:00",
+          "wakes": "when asked for",
           "sendsBackup": false,
           "usesCistern": false,
           "leavesBy": "gluetun-proxy"

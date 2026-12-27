@@ -1,0 +1,10 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: fitness-app
+spec:
+  name: fitness-app
+  cluster:
+    name: postgres
+  owner: fitness-app

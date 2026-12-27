@@ -40,6 +40,7 @@ The KV paths themselves are not OpenTofu resources — see Placeholders below.
 | `image-scanner` | `image-scanner` | `kvv2/image-scanner`, `kvv2/image-scanner/db` |
 | `tandoor` | `tandoor` | `kvv2/tandoor/oidc`, `kvv2/tandoor/db` |
 | `fermentation-tracker` | `fermentation-tracker` | `kvv2/fermentation-tracker`, `kvv2/fermentation-tracker/db` |
+| `fitness-app` | `fitness-app` | `kvv2/fitness-app`, `kvv2/fitness-app/db` |
 | `device-configuration-manager` | `device-configuration-manager` | `kvv2/device-configuration-manager/db` |
 | `password-server` | `password-manager` | `kvv2/psono`, `kvv2/password-server/db`, `kvv2/password-server/ntfy` |
 | `price-tracker` | `price-tracker` | `kvv2/price-tracker/db`, `kvv2/price-tracker` |
@@ -49,7 +50,7 @@ The KV paths themselves are not OpenTofu resources — see Placeholders below.
 | `paperless` | `paperless` | `kvv2/paperless/oidc`, `kvv2/paperless/app`, `kvv2/paperless/db` |
 | `authelia` | `authelia` | `kvv2/authelia/secrets`, `kvv2/authelia/users`, `kvv2/authelia/oidc-clients`, `kvv2/authelia/db` |
 | `gluetun-proxy` | `gluetun-proxy` | `kvv2/vpn` |
-| `main-pg` | `postgres` | `kvv2/authelia/db`, `kvv2/glitchtip/db`, `kvv2/healthchecks/db`, `kvv2/image-scanner/db`, `kvv2/ntfy/db`, `kvv2/paperless/db`, `kvv2/tandoor/db`, `kvv2/fermentation-tracker/db`, `kvv2/device-configuration-manager/db`, `kvv2/password-server/db`, `kvv2/price-tracker/db`, `kvv2/miniflux/db`, `kvv2/audiomuseai/db`, `kvv2/sonarr/db`, `kvv2/radarr/db`, `kvv2/lidarr/db`, `kvv2/prowlarr/db`, `kvv2/bazarr/db`, `kvv2/seerr/db` |
+| `main-pg` | `postgres` | `kvv2/authelia/db`, `kvv2/glitchtip/db`, `kvv2/healthchecks/db`, `kvv2/image-scanner/db`, `kvv2/ntfy/db`, `kvv2/paperless/db`, `kvv2/tandoor/db`, `kvv2/fermentation-tracker/db`, `kvv2/fitness-app/db`, `kvv2/device-configuration-manager/db`, `kvv2/password-server/db`, `kvv2/price-tracker/db`, `kvv2/miniflux/db`, `kvv2/audiomuseai/db`, `kvv2/sonarr/db`, `kvv2/radarr/db`, `kvv2/lidarr/db`, `kvv2/prowlarr/db`, `kvv2/bazarr/db`, `kvv2/seerr/db` |
 | `opnsense-backup` | `opnsense-backup` | `kvv2/opnsense-backup` |
 | `opnsense-exporter` | `opnsense-exporter` | `kvv2/opnsense-exporter` |
 | `flux-notifications` | `flux-system` | `kvv2/flux-notifications` |

@@ -1,0 +1,19 @@
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: fitness-app
+spec:
+  groups:
+  - name: fitness-app
+    interval: 1m
+    rules:
+    - alert: FitnessAppRemindersStalled
+      expr: time() - fitness_app_reminders_last_run_timestamp_seconds{job="fitness-app"} > 600
+      for: 10m
+      labels:
+        severity: warning
+        topic: alerts-apps
+      annotations:
+        description: It looks every minute and has not finished without an error for ten, so nobody is reminded of a training day. `kubectl -n fitness-app logs deploy/fitness-app` shows why.
+        summary: the fitness app has stopped looking who to remind

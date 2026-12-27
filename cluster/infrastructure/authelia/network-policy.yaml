@@ -36,6 +36,7 @@ spec:
           - cluster-console
           - device-configuration-manager
           - fermentation-tracker
+          - fitness-app
           - forgejo
           - gameyfin
           - glitchtip

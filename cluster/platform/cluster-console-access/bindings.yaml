@@ -115,6 +115,20 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: cluster-console-operate
+  namespace: fitness-app
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-console-operate
+subjects:
+- kind: ServiceAccount
+  name: cluster-console
+  namespace: cluster-console
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cluster-console-operate
   namespace: fourget
 roleRef:
   apiGroup: rbac.authorization.k8s.io

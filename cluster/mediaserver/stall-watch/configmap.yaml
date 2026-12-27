@@ -612,6 +612,18 @@ data:
         error
       }));
     }
+    async function giveUpOnStalled(torrents, queues) {
+      for (let index = 0, index_finish = torrents.length; index < index_finish; ++index) {
+        let torrent = torrents[index];
+        await attempt(describeTorrent(torrent), () => giveUp(torrent, queues));
+      }
+    }
+    async function giveUpOnUnreadable(entries) {
+      for (let index = 0, index_finish = entries.length; index < index_finish; ++index) {
+        let entry = entries[index];
+        await attempt(describeEntry(entry), () => giveUpUnreadable(entry));
+      }
+    }
     async function runRound(byHand) {
       let connected = await fetchConnected();
       let torrents = await listDownloads();
@@ -623,19 +635,13 @@ data:
       if (!connected) {
         write("qBittorrent is offline: every clock starts again", {});
       }
-      for (let index = 0, index_finish = verdict.due.length; index < index_finish; ++index) {
-        let torrent = verdict.due[index];
-        await attempt(describeTorrent(torrent), () => giveUp(torrent, queues));
-      }
+      await giveUpOnStalled(verdict.due, queues);
       let unreadable = listUnreadable(queues);
       let match = tick(unreadableSince.contents, unreadable.map((entry) => entry.downloadId), now, byHand ? 0 : unreadableAfterMinutes * 6e4);
       let dueIds = match[1];
       unreadableSince.contents = match[0];
       let dueEntries = unreadable.filter((entry) => dueIds.includes(entry.downloadId));
-      for (let index$1 = 0, index_finish$1 = dueEntries.length; index$1 < index_finish$1; ++index$1) {
-        let entry = dueEntries[index$1];
-        await attempt(describeEntry(entry), () => giveUpUnreadable(entry));
-      }
+      await giveUpOnUnreadable(dueEntries);
       return write("round", {
         downloads: torrents.length,
         stalled: Object.keys(verdict.since).length,
@@ -665,6 +671,8 @@ data:
       await sleep(everySeconds * 1e3 | 0);
     }
     export {
+      giveUpOnStalled,
+      giveUpOnUnreadable,
       listQueues2 as listQueues,
       runRound,
       since,

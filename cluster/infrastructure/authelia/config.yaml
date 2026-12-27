@@ -88,6 +88,9 @@ data:
         - fermentation-tracker.netbird.nathalie-stiefsohn.eu
         policy: one_factor
       - domain:
+        - fitness-app.netbird.nathalie-stiefsohn.eu
+        policy: one_factor
+      - domain:
         - gameyfin.netbird.nathalie-stiefsohn.eu
         policy: one_factor
       - domain:
@@ -320,6 +323,27 @@ data:
           pkce_challenge_method: S256
           redirect_uris:
           - https://fermentation-tracker.netbird.nathalie-stiefsohn.eu/auth/callback
+          scopes:
+          - openid
+          - profile
+          - email
+          - groups
+          - offline_access
+          grant_types:
+          - authorization_code
+          - refresh_token
+          response_types:
+          - code
+          token_endpoint_auth_method: none
+          consent_mode: implicit
+        - client_id: fitness-app
+          client_name: fitness-app
+          public: true
+          authorization_policy: one_factor
+          require_pkce: true
+          pkce_challenge_method: S256
+          redirect_uris:
+          - https://fitness-app.netbird.nathalie-stiefsohn.eu/auth/callback
           scopes:
           - openid
           - profile

@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: redlib
-    app.kubernetes.io/version: 858b3ee
+    app.kubernetes.io/version: 3a2c92a
   name: redlib
 spec:
   selector:

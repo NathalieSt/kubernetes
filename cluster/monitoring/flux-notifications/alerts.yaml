@@ -143,6 +143,9 @@ spec:
     name: fermentation-tracker
     namespace: flux-system
   - kind: Kustomization
+    name: fitness-app
+    namespace: flux-system
+  - kind: Kustomization
     name: flaresolverr
     namespace: flux-system
   - kind: Kustomization
