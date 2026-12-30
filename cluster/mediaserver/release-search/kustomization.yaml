@@ -5,6 +5,7 @@ metadata:
   name: release-search
 resources:
 - vault-secrets.yaml
+- pvc.yaml
 - deployment.yaml
 - service.yaml
 - egress-network-policy.yaml

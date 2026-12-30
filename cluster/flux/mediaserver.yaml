@@ -279,6 +279,8 @@ spec:
   - name: sonarr
   - name: prowlarr
   - name: reflector
+  - name: gluetun-proxy
+  - name: csi-driver-nfs
   - name: internal-dns
   serviceAccountName: flux-release-search
 ---

@@ -254,7 +254,7 @@ data:
     vpn qbittorrent user password
     radarr/db radarr username=radarr password@random
     radicale/users radicale htpasswd
-    release-search release-search jellyfin-user jellyfin-password
+    release-search release-search jellyfin-user jellyfin-password opensubtitles-key opensubtitles-user opensubtitles-password
     seerr/db seerr username=seerr password@random
     sonarr/db sonarr username=sonarr password@random
     tandoor/oidc tandoor client-secret
