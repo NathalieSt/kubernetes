@@ -789,7 +789,8 @@ data:
           "entry": "guard",
           "sleeps": false,
           "sendsBackup": false,
-          "usesCistern": false
+          "usesCistern": false,
+          "leavesBy": "gluetun-proxy"
         },
         {
           "generator": "rimworld-together",

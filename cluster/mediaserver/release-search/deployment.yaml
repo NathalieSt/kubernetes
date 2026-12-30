@@ -19,6 +19,16 @@ spec:
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
+      initContainers:
+      - command:
+        - chown
+        - 1000:1000
+        - /data
+        image: busybox:1.38.0@sha256:dc2d74b28e4cf8984fa52af1f39bc7c3d9c73760b41a74d629f5d11b1ab28616
+        name: permission-fix
+        volumeMounts:
+        - mountPath: /data
+          name: data
       automountServiceAccountToken: false
       enableServiceLinks: false
       dnsPolicy: None
@@ -35,6 +45,9 @@ spec:
         ports:
         - containerPort: 8080
           name: http
+        volumeMounts:
+        - mountPath: /data
+          name: data
         env:
         - name: TZ
           value: Europe/Vienna
@@ -64,6 +77,28 @@ spec:
               key: jellyfin-password
               name: release-search-secret
               optional: true
+        - name: RELEASE_SEARCH_OPENSUBTITLES_KEY
+          valueFrom:
+            secretKeyRef:
+              key: opensubtitles-key
+              name: release-search-secret
+              optional: true
+        - name: RELEASE_SEARCH_OPENSUBTITLES_USER
+          valueFrom:
+            secretKeyRef:
+              key: opensubtitles-user
+              name: release-search-secret
+              optional: true
+        - name: RELEASE_SEARCH_OPENSUBTITLES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: opensubtitles-password
+              name: release-search-secret
+              optional: true
+        - name: RELEASE_SEARCH_PROXY_URL
+          value: http://gluetun-proxy.gluetun-proxy.svc.cluster.local:8888
+        - name: RELEASE_SEARCH_DATA_DIR
+          value: /data
         resources:
           requests:
             cpu: 25m
@@ -75,17 +110,20 @@ spec:
           capabilities:
             drop:
             - ALL
+          runAsUser: 1000
+          runAsGroup: 1000
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
+          runAsNonRoot: true
         readinessProbe:
           httpGet:
             path: /healthz
             port: 8080
           periodSeconds: 10
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: release-search-data
       securityContext:
-        fsGroup: 1000
-        runAsUser: 1000
-        runAsGroup: 1000
-        runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault

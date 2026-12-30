@@ -52,3 +52,13 @@ spec:
     ports:
     - port: 8096
       protocol: TCP
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: gluetun-proxy
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: gluetun-proxy
+    ports:
+    - port: 8888
+      protocol: TCP
