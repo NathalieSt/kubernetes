@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: device-configuration-manager
-    app.kubernetes.io/version: 77f0dcd
+    app.kubernetes.io/version: 44a43de
   name: device-configuration-manager
 spec:
   selector:
