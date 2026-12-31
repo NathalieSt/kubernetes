@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: fitness-app
-    app.kubernetes.io/version: 12d7c35
+    app.kubernetes.io/version: 7f27689
   name: fitness-app
 spec:
   replicas: 1
@@ -15,14 +15,14 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: fitness-app
-        app.kubernetes.io/version: 12d7c35
+        app.kubernetes.io/version: 7f27689
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/fitness-app:12d7c35@sha256:49fc01fb486d95791f8ade6748aff1749e42b53c9753409fa10d0d1cd965e626
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/fitness-app:7f27689@sha256:49fc01fb486d95791f8ade6748aff1749e42b53c9753409fa10d0d1cd965e626
         name: fitness-app
         ports:
         - containerPort: 8080

@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: fitness-app
-    app.kubernetes.io/version: 12d7c35
+    app.kubernetes.io/version: 7f27689
   name: fitness-app
 spec:
   selector:
