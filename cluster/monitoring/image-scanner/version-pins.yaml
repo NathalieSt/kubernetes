@@ -987,7 +987,7 @@ data:
           "key": "diary",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/diary",
-          "version": "28e8dc4@sha256:534c057192625c04fff21131878c0c292231b3a1c121b6f926bef0afc5ef2761",
+          "version": "9458023@sha256:9779a199e9e762aceeedb79afd7604fe18c32bedadee23bfe84594afc7264e9a",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
@@ -1009,7 +1009,7 @@ data:
           "key": "fitness-app",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/fitness-app",
-          "version": "12d7c35@sha256:49fc01fb486d95791f8ade6748aff1749e42b53c9753409fa10d0d1cd965e626",
+          "version": "7f27689@sha256:49fc01fb486d95791f8ade6748aff1749e42b53c9753409fa10d0d1cd965e626",
           "file": "versions/personal.json",
           "inVersionsFile": true,
           "generators": [
