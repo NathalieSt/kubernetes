@@ -1207,7 +1207,7 @@ data:
           "key": "start-page",
           "kind": "image",
           "repository": "code.netbird.nathalie-stiefsohn.eu/my-homelab/start-page",
-          "version": "48bee4c@sha256:e6bfd18cd0f4e1331f4c7520225adbc9df2b0bad6c4685d821ee854617cd8c2e",
+          "version": "8dae0e4@sha256:f8298b9cfa53628a5196c3fb374dfab45486676bef38fa503f89e220860554c9",
           "file": "versions/platform.json",
           "inVersionsFile": true,
           "generators": [
