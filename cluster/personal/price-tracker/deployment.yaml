@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: price-tracker
-    app.kubernetes.io/version: "1084655"
+    app.kubernetes.io/version: e7048aa
   name: price-tracker
 spec:
   replicas: 1
@@ -15,7 +15,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: price-tracker
-        app.kubernetes.io/version: "1084655"
+        app.kubernetes.io/version: e7048aa
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
@@ -30,7 +30,7 @@ spec:
         - svc.cluster.local
         - cluster.local
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker:1084655@sha256:e4865a5716db0dd630c98a79cc27b7dd2e20756660d947c12b787a7ccea98f0c
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/price-tracker:e7048aa@sha256:6e9a454767bad52e6b9b8b8eb92e8bce736c715a9631d330dcc429b52c92e939
         name: price-tracker
         ports:
         - containerPort: 8080

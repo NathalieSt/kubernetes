@@ -15,7 +15,7 @@ spec:
         severity: warning
         topic: alerts-monitoring
       annotations:
-        description: The background patrol is disabled or its last sweep ended in an error, so running images are no longer being rescanned and the Frontier screen is ageing. The error is on that screen's patrol strip and in `kubectl -n image-scanner logs deploy/limes`.
+        description: The background patrol is disabled or its last sweep ended in an error, so running images are no longer being rescanned and the Vulnerabilities screen is ageing. The error is on that screen, on Scans, and in `kubectl -n image-scanner logs deploy/limes`.
         summary: the image scanner's patrol is failing
     - alert: ImageScannerPatrolStalled
       expr: time() - image_scanner_patrol_last_run_timestamp_seconds{job="image-scanner"} > 7200
