@@ -13,13 +13,13 @@ data:
       <style>
         circle { fill: none; stroke-width: 15; }
         path { fill: none; stroke-width: 25; }
-        circle, path { stroke: #30323c; }
-        .primary { stroke: #30323c; }
-        .secondary { stroke: #30323c; }
+        circle, path { stroke: #643a06; }
+        .primary { stroke: #643a06; }
+        .secondary { stroke: #3f3b86; }
         @media (prefers-color-scheme: dark) {
-          circle, path { stroke: #f2f3f8; }
-          .primary { stroke: #f2f3f8; }
-          .secondary { stroke: #f2f3f8; }
+          circle, path { stroke: #f4b26a; }
+          .primary { stroke: #f4b26a; }
+          .secondary { stroke: #bab8f0; }
         }
       </style>
       <g transform="translate(6,6)">
@@ -38,13 +38,13 @@ data:
       <style>
         circle { fill: none; stroke-width: 15; }
         path { fill: none; stroke-width: 25; }
-        circle, path { stroke: #30323c; }
-        .primary { stroke: #30323c; }
-        .secondary { stroke: #30323c; }
+        circle, path { stroke: #643a06; }
+        .primary { stroke: #643a06; }
+        .secondary { stroke: #3f3b86; }
         @media (prefers-color-scheme: dark) {
-          circle, path { stroke: #f2f3f8; }
-          .primary { stroke: #f2f3f8; }
-          .secondary { stroke: #f2f3f8; }
+          circle, path { stroke: #f4b26a; }
+          .primary { stroke: #f4b26a; }
+          .secondary { stroke: #bab8f0; }
         }
       </style>
       <g transform="translate(6,6)">

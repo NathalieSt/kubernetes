@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: monitoring-dashboard
-    app.kubernetes.io/version: b8672e6
+    app.kubernetes.io/version: 4c0759f
   name: monitoring-dashboard
 spec:
   selector:

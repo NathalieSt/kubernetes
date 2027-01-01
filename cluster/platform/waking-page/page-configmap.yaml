@@ -14,13 +14,13 @@ data:
     <title>Starting…</title>
     <style>
     :root {
-      --bg: #f2f3f8; --surface: #ffffff; --border: #d1d4dd;
-      --text: #30323c; --muted: #4a4c58; --primary: #30323c;
+      --bg: #eeecf6; --surface: #ffffff; --border: #c4c1d8;
+      --text: #1a1930; --muted: #41405c; --primary: #643a06;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #15171d; --surface: #21222a; --border: #4a4c58;
-        --text: #f2f3f8; --muted: #d1d4dd; --primary: #f2f3f8;
+        --bg: #04050a; --surface: #141726; --border: #2b3049;
+        --text: #e8e8f6; --muted: #adb0cd; --primary: #f4b26a;
       }
     }
     * { box-sizing: border-box; }

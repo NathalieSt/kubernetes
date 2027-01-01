@@ -16,7 +16,7 @@ spec:
   template:
     metadata:
       annotations:
-        homelab/neko-browser-config-hash: bd76313b7441c797
+        homelab/neko-browser-config-hash: e8994354698a9062
       labels:
         app.kubernetes.io/name: neko
         app.kubernetes.io/version: 891ceb3
