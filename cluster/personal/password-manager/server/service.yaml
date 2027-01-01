@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: password-server
-    app.kubernetes.io/version: 25dfad5
+    app.kubernetes.io/version: fe8b51c
   name: password-server
 spec:
   selector:

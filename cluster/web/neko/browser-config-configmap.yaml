@@ -105,105 +105,105 @@ data:
   theme-manifest.json: |
     {
       "manifest_version": 3,
-      "name": "Ink",
+      "name": "Ops",
       "version": "1.0",
-      "description": "Ink dark, from @my-homelab/styles. GENERATED FILE — edit tokens/tokens.json and run `yarn build`.",
+      "description": "Ops dark, from @my-homelab/styles. GENERATED FILE — edit tokens/tokens.json and run `yarn build`.",
       "theme": {
         "colors": {
           "frame": [
-            21,
-            23,
-            29
+            4,
+            5,
+            10
           ],
           "frame_inactive": [
-            21,
-            23,
-            29
+            4,
+            5,
+            10
           ],
           "frame_incognito": [
-            74,
-            76,
-            88
+            56,
+            38,
+            15
           ],
           "frame_incognito_inactive": [
-            74,
-            76,
-            88
+            56,
+            38,
+            15
           ],
           "background_tab": [
-            21,
-            23,
-            29
+            4,
+            5,
+            10
           ],
           "background_tab_inactive": [
-            21,
-            23,
-            29
+            4,
+            5,
+            10
           ],
           "toolbar": [
-            33,
-            34,
-            42
+            20,
+            23,
+            38
           ],
           "tab_text": [
-            242,
-            243,
-            248
+            232,
+            232,
+            246
           ],
           "tab_background_text": [
-            209,
-            212,
-            221
+            173,
+            176,
+            205
           ],
           "tab_background_text_inactive": [
-            186,
-            189,
-            201
+            160,
+            163,
+            196
           ],
           "bookmark_text": [
-            209,
-            212,
-            221
+            173,
+            176,
+            205
           ],
           "toolbar_button_icon": [
-            242,
-            243,
-            248
+            244,
+            178,
+            106
           ],
           "toolbar_text": [
-            242,
-            243,
-            248
+            232,
+            232,
+            246
           ],
           "omnibox_background": [
-            48,
-            50,
-            60
+            27,
+            31,
+            49
           ],
           "omnibox_text": [
-            242,
-            243,
-            248
+            232,
+            232,
+            246
           ],
           "ntp_background": [
-            21,
-            23,
-            29
+            4,
+            5,
+            10
           ],
           "ntp_header": [
-            48,
-            50,
-            60
+            27,
+            31,
+            49
           ],
           "ntp_text": [
-            242,
-            243,
-            248
+            232,
+            232,
+            246
           ],
           "ntp_link": [
-            242,
-            243,
-            248
+            244,
+            178,
+            106
           ]
         }
       }
