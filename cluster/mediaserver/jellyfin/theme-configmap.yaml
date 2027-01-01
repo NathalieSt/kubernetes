@@ -14,6 +14,26 @@ data:
      * styles and regenerate; Dashboard &gt; Branding will not stick, branding.xml is rewritten on pod start. */
 
     @font-face {
+      font-family: 'Antonio';
+      font-style: normal;
+      font-weight: 100 700;
+      font-display: swap;
+      src: url('ink-fonts/antonio-latin-wght-normal.woff2') format('woff2');
+      unicode-range: U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215;
+      ascent-override: 107.5%;
+      descent-override: 21.5%;
+    }
+    @font-face {
+      font-family: 'Antonio';
+      font-style: normal;
+      font-weight: 100 700;
+      font-display: swap;
+      src: url('ink-fonts/antonio-latin-ext-wght-normal.woff2') format('woff2');
+      unicode-range: U+100-130,U+132-148,U+14C-151,U+154-161,U+164-165,U+168-17E,U+192,U+1C4-1CC,U+1F1-1F5,U+200-21B,U+237,U+2C9,U+302,U+306-307,U+30A-30C,U+30F,U+311,U+326-328,U+1E02-1E03,U+1E0A-1E0B,U+1E1E-1E1F,U+1E40-1E41,U+1E56-1E57,U+1E60-1E61,U+1E6A-1E6B,U+1E80-1E85,U+1EF2-1EF3,U+2020;
+      ascent-override: 107.5%;
+      descent-override: 21.5%;
+    }
+    @font-face {
       font-family: 'Atkinson Hyperlegible Next';
       font-style: normal;
       font-weight: 200 800;
@@ -75,131 +95,131 @@ data:
     }
 
     html[data-theme] {
-      --ink-bg: #15171d;
-      --ink-pane: #21222a;
-      --ink-pane-2: #30323c;
-      --ink-edge: #4a4c58;
-      --ink-edge-strong: #858897;
-      --ink-text: #f2f3f8;
-      --ink-on: #0a0b0f;
-      --jf-palette-primary-main: #f2f3f8;
-      --jf-palette-primary-mainChannel: 242 243 248;
-      --jf-palette-primary-light: #f2f3f8;
-      --jf-palette-primary-dark: #f9fafd;
-      --jf-palette-primary-contrastText: #0a0b0f;
-      --jf-palette-secondary-main: #f2f3f8;
-      --jf-palette-secondary-mainChannel: 242 243 248;
-      --jf-palette-secondary-light: #f2f3f8;
-      --jf-palette-secondary-dark: #f9fafd;
-      --jf-palette-secondary-contrastText: #0a0b0f;
-      --jf-palette-error-main: #f7b39b;
-      --jf-palette-error-mainChannel: 247 179 155;
-      --jf-palette-error-light: #f7b39b;
-      --jf-palette-error-dark: #f7b39b;
-      --jf-palette-error-contrastText: #0a0b0f;
-      --jf-palette-warning-main: #dbc38a;
-      --jf-palette-warning-mainChannel: 219 195 138;
-      --jf-palette-warning-light: #dbc38a;
-      --jf-palette-warning-dark: #dbc38a;
-      --jf-palette-warning-contrastText: #0a0b0f;
-      --jf-palette-success-main: #98d6b4;
-      --jf-palette-success-mainChannel: 152 214 180;
-      --jf-palette-success-light: #98d6b4;
-      --jf-palette-success-dark: #98d6b4;
-      --jf-palette-success-contrastText: #0a0b0f;
-      --jf-palette-info-main: #f2f3f8;
-      --jf-palette-info-mainChannel: 242 243 248;
-      --jf-palette-info-light: #f2f3f8;
-      --jf-palette-info-dark: #f2f3f8;
-      --jf-palette-info-contrastText: #0a0b0f;
-      --jf-palette-background-default: #15171d;
-      --jf-palette-background-defaultChannel: 21 23 29;
-      --jf-palette-background-paper: #21222a;
-      --jf-palette-background-paperChannel: 33 34 42;
-      --jf-palette-text-primary: #f2f3f8;
-      --jf-palette-text-secondary: #d1d4dd;
-      --jf-palette-text-disabled: #babdc9;
-      --jf-palette-divider: #4a4c58;
-      --jf-palette-action-hover: rgba(242, 243, 248, 0.08);
-      --jf-palette-action-focus: rgba(242, 243, 248, 0.14);
-      --jf-palette-action-selected: rgba(242, 243, 248, 0.14);
+      --ink-bg: #04050a;
+      --ink-pane: #141726;
+      --ink-pane-2: #1b1f31;
+      --ink-edge: #2b3049;
+      --ink-edge-strong: #7d9bd1;
+      --ink-text: #e8e8f6;
+      --ink-on: #06070d;
+      --jf-palette-primary-main: #f4b26a;
+      --jf-palette-primary-mainChannel: 244 178 106;
+      --jf-palette-primary-light: #f4b26a;
+      --jf-palette-primary-dark: #ffdcb4;
+      --jf-palette-primary-contrastText: #06070d;
+      --jf-palette-secondary-main: #f4b26a;
+      --jf-palette-secondary-mainChannel: 244 178 106;
+      --jf-palette-secondary-light: #f4b26a;
+      --jf-palette-secondary-dark: #ffdcb4;
+      --jf-palette-secondary-contrastText: #06070d;
+      --jf-palette-error-main: #ff8f80;
+      --jf-palette-error-mainChannel: 255 143 128;
+      --jf-palette-error-light: #ff8f80;
+      --jf-palette-error-dark: #ff8f80;
+      --jf-palette-error-contrastText: #06070d;
+      --jf-palette-warning-main: #ffe066;
+      --jf-palette-warning-mainChannel: 255 224 102;
+      --jf-palette-warning-light: #ffe066;
+      --jf-palette-warning-dark: #ffe066;
+      --jf-palette-warning-contrastText: #06070d;
+      --jf-palette-success-main: #86d9a5;
+      --jf-palette-success-mainChannel: 134 217 165;
+      --jf-palette-success-light: #86d9a5;
+      --jf-palette-success-dark: #86d9a5;
+      --jf-palette-success-contrastText: #06070d;
+      --jf-palette-info-main: #f4b26a;
+      --jf-palette-info-mainChannel: 244 178 106;
+      --jf-palette-info-light: #f4b26a;
+      --jf-palette-info-dark: #f4b26a;
+      --jf-palette-info-contrastText: #06070d;
+      --jf-palette-background-default: #04050a;
+      --jf-palette-background-defaultChannel: 4 5 10;
+      --jf-palette-background-paper: #141726;
+      --jf-palette-background-paperChannel: 20 23 38;
+      --jf-palette-text-primary: #e8e8f6;
+      --jf-palette-text-secondary: #adb0cd;
+      --jf-palette-text-disabled: #a0a3c4;
+      --jf-palette-divider: #2b3049;
+      --jf-palette-action-hover: rgba(232, 232, 246, 0.08);
+      --jf-palette-action-focus: rgba(232, 232, 246, 0.14);
+      --jf-palette-action-selected: rgba(232, 232, 246, 0.14);
       --jf-palette-action-selectedOpacity: 0.14;
-      --jf-palette-AppBar-defaultBg: #21222a;
-      --jf-palette-AppBar-transparentBg: #21222a;
-      --jf-palette-FilledInput-bg: #15171d;
-      --jf-palette-FilledInput-borderColor: #4a4c58;
-      --jf-palette-Button-inheritContainedBg: #30323c;
-      --jf-palette-Button-inheritContainedHoverBg: #4a4c58;
-      --jf-palette-SnackbarContent-bg: #f2f3f8;
-      --jf-palette-SnackbarContent-color: #0a0b0f;
-      --jf-palette-Alert-infoFilledBg: #30323c;
-      --jf-palette-Alert-infoFilledColor: #f2f3f8;
-      --jf-card-borderRadius: 2px;
+      --jf-palette-AppBar-defaultBg: #141726;
+      --jf-palette-AppBar-transparentBg: #141726;
+      --jf-palette-FilledInput-bg: #0a0c16;
+      --jf-palette-FilledInput-borderColor: #2b3049;
+      --jf-palette-Button-inheritContainedBg: #1b1f31;
+      --jf-palette-Button-inheritContainedHoverBg: #262b42;
+      --jf-palette-SnackbarContent-bg: #e8e8f6;
+      --jf-palette-SnackbarContent-color: #06070d;
+      --jf-palette-Alert-infoFilledBg: #1b1f31;
+      --jf-palette-Alert-infoFilledColor: #e8e8f6;
+      --jf-card-borderRadius: 0px;
       color-scheme: dark;
     }
 
     html[data-theme="light"],
     html[data-theme="appletv"] {
-      --ink-bg: #f2f3f8;
+      --ink-bg: #eeecf6;
       --ink-pane: #ffffff;
-      --ink-pane-2: #f2f3f8;
-      --ink-edge: #d1d4dd;
-      --ink-edge-strong: #686b79;
-      --ink-text: #30323c;
-      --ink-on: #f9fafd;
-      --jf-palette-primary-main: #30323c;
-      --jf-palette-primary-mainChannel: 48 50 60;
-      --jf-palette-primary-light: #30323c;
-      --jf-palette-primary-dark: #21222a;
-      --jf-palette-primary-contrastText: #f9fafd;
-      --jf-palette-secondary-main: #30323c;
-      --jf-palette-secondary-mainChannel: 48 50 60;
-      --jf-palette-secondary-light: #30323c;
-      --jf-palette-secondary-dark: #21222a;
-      --jf-palette-secondary-contrastText: #f9fafd;
-      --jf-palette-error-main: #783d28;
-      --jf-palette-error-mainChannel: 120 61 40;
-      --jf-palette-error-light: #783d28;
-      --jf-palette-error-dark: #783d28;
-      --jf-palette-error-contrastText: #f9fafd;
-      --jf-palette-warning-main: #624d0e;
-      --jf-palette-warning-mainChannel: 98 77 14;
-      --jf-palette-warning-light: #624d0e;
-      --jf-palette-warning-dark: #624d0e;
-      --jf-palette-warning-contrastText: #f9fafd;
-      --jf-palette-success-main: #1d5d40;
-      --jf-palette-success-mainChannel: 29 93 64;
-      --jf-palette-success-light: #1d5d40;
-      --jf-palette-success-dark: #1d5d40;
-      --jf-palette-success-contrastText: #f9fafd;
-      --jf-palette-info-main: #30323c;
-      --jf-palette-info-mainChannel: 48 50 60;
-      --jf-palette-info-light: #30323c;
-      --jf-palette-info-dark: #30323c;
-      --jf-palette-info-contrastText: #f9fafd;
-      --jf-palette-background-default: #f2f3f8;
-      --jf-palette-background-defaultChannel: 242 243 248;
+      --ink-pane-2: #f4f2fa;
+      --ink-edge: #c4c1d8;
+      --ink-edge-strong: #5d6da0;
+      --ink-text: #1a1930;
+      --ink-on: #ffffff;
+      --jf-palette-primary-main: #643a06;
+      --jf-palette-primary-mainChannel: 100 58 6;
+      --jf-palette-primary-light: #643a06;
+      --jf-palette-primary-dark: #573204;
+      --jf-palette-primary-contrastText: #ffffff;
+      --jf-palette-secondary-main: #643a06;
+      --jf-palette-secondary-mainChannel: 100 58 6;
+      --jf-palette-secondary-light: #643a06;
+      --jf-palette-secondary-dark: #573204;
+      --jf-palette-secondary-contrastText: #ffffff;
+      --jf-palette-error-main: #8f1a0b;
+      --jf-palette-error-mainChannel: 143 26 11;
+      --jf-palette-error-light: #8f1a0b;
+      --jf-palette-error-dark: #8f1a0b;
+      --jf-palette-error-contrastText: #ffffff;
+      --jf-palette-warning-main: #5a4500;
+      --jf-palette-warning-mainChannel: 90 69 0;
+      --jf-palette-warning-light: #5a4500;
+      --jf-palette-warning-dark: #5a4500;
+      --jf-palette-warning-contrastText: #ffffff;
+      --jf-palette-success-main: #175338;
+      --jf-palette-success-mainChannel: 23 83 56;
+      --jf-palette-success-light: #175338;
+      --jf-palette-success-dark: #175338;
+      --jf-palette-success-contrastText: #ffffff;
+      --jf-palette-info-main: #643a06;
+      --jf-palette-info-mainChannel: 100 58 6;
+      --jf-palette-info-light: #643a06;
+      --jf-palette-info-dark: #643a06;
+      --jf-palette-info-contrastText: #ffffff;
+      --jf-palette-background-default: #eeecf6;
+      --jf-palette-background-defaultChannel: 238 236 246;
       --jf-palette-background-paper: #ffffff;
       --jf-palette-background-paperChannel: 255 255 255;
-      --jf-palette-text-primary: #30323c;
-      --jf-palette-text-secondary: #4a4c58;
-      --jf-palette-text-disabled: #686b79;
-      --jf-palette-divider: #d1d4dd;
-      --jf-palette-action-hover: rgba(48, 50, 60, 0.08);
-      --jf-palette-action-focus: rgba(48, 50, 60, 0.14);
-      --jf-palette-action-selected: rgba(48, 50, 60, 0.14);
+      --jf-palette-text-primary: #1a1930;
+      --jf-palette-text-secondary: #41405c;
+      --jf-palette-text-disabled: #56547a;
+      --jf-palette-divider: #c4c1d8;
+      --jf-palette-action-hover: rgba(26, 25, 48, 0.08);
+      --jf-palette-action-focus: rgba(26, 25, 48, 0.14);
+      --jf-palette-action-selected: rgba(26, 25, 48, 0.14);
       --jf-palette-action-selectedOpacity: 0.14;
       --jf-palette-AppBar-defaultBg: #ffffff;
       --jf-palette-AppBar-transparentBg: #ffffff;
-      --jf-palette-FilledInput-bg: #f9fafd;
-      --jf-palette-FilledInput-borderColor: #d1d4dd;
-      --jf-palette-Button-inheritContainedBg: #f2f3f8;
-      --jf-palette-Button-inheritContainedHoverBg: #e4e6ed;
-      --jf-palette-SnackbarContent-bg: #30323c;
-      --jf-palette-SnackbarContent-color: #f9fafd;
-      --jf-palette-Alert-infoFilledBg: #f2f3f8;
-      --jf-palette-Alert-infoFilledColor: #30323c;
-      --jf-card-borderRadius: 2px;
+      --jf-palette-FilledInput-bg: #ffffff;
+      --jf-palette-FilledInput-borderColor: #c4c1d8;
+      --jf-palette-Button-inheritContainedBg: #f4f2fa;
+      --jf-palette-Button-inheritContainedHoverBg: #dedbeb;
+      --jf-palette-SnackbarContent-bg: #1a1930;
+      --jf-palette-SnackbarContent-color: #ffffff;
+      --jf-palette-Alert-infoFilledBg: #f4f2fa;
+      --jf-palette-Alert-infoFilledColor: #1a1930;
+      --jf-card-borderRadius: 0px;
       color-scheme: light;
     }
 
@@ -217,30 +237,30 @@ data:
       box-shadow: none !important;
       border: 1px solid var(--ink-edge);
     }
-    .dialog, .formDialog, .actionSheet { border-radius: 12px !important; }
+    .dialog, .formDialog, .actionSheet { border-radius: 28px !important; }
     .mainDrawer { border-right: 1px solid var(--ink-edge); }
 
     /* 12.x's header is MUI: the current library is its colorPrimary button. */
     .MuiAppBar-root .MuiButton-colorPrimary {
       background: var(--ink-text) !important;
       color: var(--ink-on) !important;
-      border-radius: 3px !important;
+      border-radius: 22px !important;
     }
     .MuiAppBar-root .MuiAvatar-root {
       background: var(--ink-pane-2) !important;
       color: var(--ink-text) !important;
       border: 1px solid var(--ink-edge);
-      border-radius: 3px !important;
+      border-radius: 22px !important;
     }
 
     .emby-button, .raised, .fab, .button-submit, .button-delete,
     .emby-input, .emby-textarea, .emby-select-withcolor,
     .navMenuOption, .MuiButton-root, .MuiOutlinedInput-root, .MuiChip-root {
-      border-radius: 3px !important;
+      border-radius: 22px !important;
     }
-    .mediaInfoText, .infoBanner { border-radius: 2px !important; }
+    .mediaInfoText, .infoBanner { border-radius: 0px !important; }
 
-    .emby-tab-button { border-radius: 3px; }
+    .emby-tab-button { border-radius: 22px; }
     .emby-tab-button-active:not(.guide-date-tab-button) {
       background: var(--ink-text) !important;
       color: var(--ink-on) !important;
@@ -248,29 +268,29 @@ data:
     .MuiTab-root.Mui-selected {
       background: var(--ink-text);
       color: var(--ink-on) !important;
-      border-radius: 3px;
+      border-radius: 22px;
     }
     .MuiTabs-indicator { display: none; }
 
     /* Slider fill and knob in ink, squared. */
     .mdl-slider-background-lower { background-color: var(--ink-text) !important; }
-    .mdl-slider::-webkit-slider-thumb { background: var(--ink-text) !important; border-radius: 2px !important; }
-    .mdl-slider::-moz-range-thumb { background: var(--ink-text) !important; border-radius: 2px !important; border: 0; }
+    .mdl-slider::-webkit-slider-thumb { background: var(--ink-text) !important; border-radius: 0px !important; }
+    .mdl-slider::-moz-range-thumb { background: var(--ink-text) !important; border-radius: 0px !important; border: 0; }
 
-    .cardImageContainer { box-shadow: inset 0 0 0 1px rgba(249, 250, 253, 0.08); }
+    .cardImageContainer { box-shadow: inset 0 0 0 1px rgba(249, 250, 254, 0.08); }
     .card.show-focus:not(.show-animation) .cardBox.visualCardBox,
     .card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable {
       border-radius: 4px !important;
     }
     /* Cards without artwork, in neutrals instead of Jellyfin's blues. */
-    .defaultCardBackground1 { background-color: #4a4c58 !important; }
-    .defaultCardBackground2 { background-color: #30323c !important; }
-    .defaultCardBackground3 { background-color: #686b79 !important; }
-    .defaultCardBackground4 { background-color: #21222a !important; }
-    .defaultCardBackground5 { background-color: #4a4c58 !important; }
+    .defaultCardBackground1 { background-color: #494b5e !important; }
+    .defaultCardBackground2 { background-color: #303141 !important; }
+    .defaultCardBackground3 { background-color: #686a7f !important; }
+    .defaultCardBackground4 { background-color: #20222e !important; }
+    .defaultCardBackground5 { background-color: #494b5e !important; }
 
     .countIndicator, .playedIndicator, .mediaSourceIndicator, .fullSyncIndicator {
-      border-radius: 2px !important;
+      border-radius: 0px !important;
       box-shadow: none !important;
     }
 
@@ -307,7 +327,7 @@ data:
     /* Compact squares, so the arrows' hover fill stays above the heading's rule. */
     .emby-scrollbuttons .emby-scrollbuttons-button {
       padding: 0.15em !important;
-      border-radius: 3px !important;
+      border-radius: 22px !important;
     }
     /* Cards scrolled past either edge are cut there, not at the window edge. */
     .layout-desktop .emby-scroller-container &gt; .emby-scroller {
@@ -326,7 +346,7 @@ data:
     .mainDetailButtons { gap: 0.5em; flex-wrap: wrap; }
     .mainDetailButtons .detailButton {
       border: 1px solid var(--ink-edge-strong) !important;
-      border-radius: 3px !important;
+      border-radius: 22px !important;
     }
     .mainDetailButtons .btnPlay,
     .mainDetailButtons .btnResume {
@@ -339,14 +359,14 @@ data:
     .mediaInfoText { border-color: var(--ink-edge-strong) !important; padding: 0 0.35em; }
 
     .skinHeader.osdHeader {
-      background: linear-gradient(180deg, rgba(10, 11, 15, 0.85), rgba(10, 11, 15, 0)) !important;
+      background: linear-gradient(180deg, rgba(5, 5, 11, 0.85), rgba(5, 5, 11, 0)) !important;
       border-bottom: 0 !important;
-      color: #f2f3f8 !important;
+      color: #f2f3fa !important;
     }
-    .videoOsdBottom { background: linear-gradient(0deg, rgba(10, 11, 15, 0.92) 35%, rgba(10, 11, 15, 0)) !important; }
-    .videoOsdBottom .mdl-slider-background-lower { background-color: #f2f3f8 !important; }
-    .videoOsdBottom .mdl-slider::-webkit-slider-thumb { background: #f2f3f8 !important; }
-    .videoOsdBottom .mdl-slider::-moz-range-thumb { background: #f2f3f8 !important; }
+    .videoOsdBottom { background: linear-gradient(0deg, rgba(5, 5, 11, 0.92) 35%, rgba(5, 5, 11, 0)) !important; }
+    .videoOsdBottom .mdl-slider-background-lower { background-color: #f2f3fa !important; }
+    .videoOsdBottom .mdl-slider::-webkit-slider-thumb { background: #f2f3fa !important; }
+    .videoOsdBottom .mdl-slider::-moz-range-thumb { background: #f2f3fa !important; }
 
     /* The header's logo: the mask carries the three tones, the colour follows the theme. */
     .MuiAppBar-root a[href="#/"] .MuiButton-startIcon {

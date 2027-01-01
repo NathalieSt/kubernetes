@@ -11,76 +11,76 @@ data:
 
     :root {
       color-scheme: light dark;
-      --1d2021: #f2f3f8;
+      --1d2021: #eeecf6;
       --282828: #ffffff;
-      --3c3836: #f2f3f8;
-      --504945: #d1d4dd;
-      --928374: #686b79;
-      --a89984: #4a4c58;
-      --bdae93: #30323c;
-      --8ec07c: #1d5d40;
-      --ebdbb2: #30323c;
-      --comment: #686b79;
-      --default: #30323c;
-      --keyword: #30323c;
-      --string: #1d5d40;
+      --3c3836: #f4f2fa;
+      --504945: #c4c1d8;
+      --928374: #56547a;
+      --a89984: #41405c;
+      --bdae93: #1a1930;
+      --8ec07c: #175338;
+      --ebdbb2: #1a1930;
+      --comment: #56547a;
+      --default: #1a1930;
+      --keyword: #643a06;
+      --string: #175338;
     }
 
     .web .text-result .title {
-      color: #30323c;
+      color: #643a06;
     }
 
     .tabs .tab.selected {
-      border-bottom-color: #30323c;
+      border-bottom-color: #643a06;
     }
 
     .searchbox:focus-within {
-      border-color: #30323c;
+      border-color: #1a1930;
     }
 
     .quote {
-      border-left-color: #d1d4dd;
+      border-left-color: #c4c1d8;
     }
 
     #images .duration {
-      border-color: #d1d4dd;
+      border-color: #c4c1d8;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --1d2021: #15171d;
-        --282828: #21222a;
-        --3c3836: #30323c;
-        --504945: #4a4c58;
-        --928374: #babdc9;
-        --a89984: #d1d4dd;
-        --bdae93: #f2f3f8;
-        --8ec07c: #98d6b4;
-        --ebdbb2: #f2f3f8;
-        --comment: #babdc9;
-        --default: #f2f3f8;
-        --keyword: #f2f3f8;
-        --string: #98d6b4;
+        --1d2021: #04050a;
+        --282828: #141726;
+        --3c3836: #1b1f31;
+        --504945: #2b3049;
+        --928374: #a0a3c4;
+        --a89984: #adb0cd;
+        --bdae93: #e8e8f6;
+        --8ec07c: #86d9a5;
+        --ebdbb2: #e8e8f6;
+        --comment: #a0a3c4;
+        --default: #e8e8f6;
+        --keyword: #f4b26a;
+        --string: #86d9a5;
       }
 
       .web .text-result .title {
-        color: #f2f3f8;
+        color: #f4b26a;
       }
 
       .tabs .tab.selected {
-        border-bottom-color: #f2f3f8;
+        border-bottom-color: #f4b26a;
       }
 
       .searchbox:focus-within {
-        border-color: #f2f3f8;
+        border-color: #e8e8f6;
       }
 
       .quote {
-        border-left-color: #4a4c58;
+        border-left-color: #2b3049;
       }
 
       #images .duration {
-        border-color: #4a4c58;
+        border-color: #2b3049;
       }
     }
   httpd.conf: |
