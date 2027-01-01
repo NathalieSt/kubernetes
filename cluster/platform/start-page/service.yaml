@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: start-page
-    app.kubernetes.io/version: c395002
+    app.kubernetes.io/version: 145c941
   name: start-page
 spec:
   selector:

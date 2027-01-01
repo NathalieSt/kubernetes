@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: password-manager
-    app.kubernetes.io/version: fe8b51c
+    app.kubernetes.io/version: cd9005b
   name: password-manager
 spec:
   replicas: 1
@@ -15,14 +15,14 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: password-manager
-        app.kubernetes.io/version: fe8b51c
+        app.kubernetes.io/version: cd9005b
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/password-manager:fe8b51c@sha256:d65b2e22a24caa64351c714f2cd4957266c6c8fbf67733bb73d533d291eb4e64
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/password-manager:cd9005b@sha256:7c676e5451201ab7c451eb373bc04ef70d08652377b3de4fab039cd6aeaf8844
         name: password-manager
         ports:
         - containerPort: 8080
