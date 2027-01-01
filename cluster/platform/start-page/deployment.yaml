@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: start-page
-    app.kubernetes.io/version: c395002
+    app.kubernetes.io/version: 145c941
   name: start-page
 spec:
   replicas: 1
@@ -15,14 +15,14 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: start-page
-        app.kubernetes.io/version: c395002
+        app.kubernetes.io/version: 145c941
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       automountServiceAccountToken: false
       enableServiceLinks: false
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/start-page:c395002@sha256:6d87aa0de53a87305ce1e363b37dcb8eed38d3e85c158827fea4051cc6310c6e
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/start-page:145c941@sha256:b2f98a561b8db953212ba8148c0cecf2e778d2ca84a9bbd4ff6786f5777b7f87
         name: start-page
         ports:
         - containerPort: 8080

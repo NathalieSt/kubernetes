@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   labels:
     app.kubernetes.io/name: image-scanner
-    app.kubernetes.io/version: 2ca1242
+    app.kubernetes.io/version: bf17c5a
   name: image-scanner
 spec:
   replicas: 1
@@ -15,13 +15,13 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: image-scanner
-        app.kubernetes.io/version: 2ca1242
+        app.kubernetes.io/version: bf17c5a
     spec:
       imagePullSecrets:
       - name: forgejo-registry-secret
       serviceAccountName: image-scanner
       containers:
-      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/image-scanner:2ca1242@sha256:920aa575aaef9a14233a28f23b03d83324d3383650fcaef0f761e92fa886ea35
+      - image: code.netbird.nathalie-stiefsohn.eu/my-homelab/image-scanner:bf17c5a@sha256:932708fa0986ec60a77f9b49da63a0febae8af3c9a3ae34aafd8a3c8fd4dce74
         name: image-scanner
         ports:
         - containerPort: 8080
