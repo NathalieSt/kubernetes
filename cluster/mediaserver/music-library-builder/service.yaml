@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: music-library-builder
-    app.kubernetes.io/version: 29fe48f
+    app.kubernetes.io/version: 0da0f50
   name: music-library-builder
 spec:
   selector:

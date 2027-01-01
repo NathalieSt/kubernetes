@@ -4,7 +4,7 @@ kind: Service
 metadata:
   labels:
     app.kubernetes.io/name: price-tracker
-    app.kubernetes.io/version: e7048aa
+    app.kubernetes.io/version: 6932d21
   name: price-tracker
 spec:
   selector:

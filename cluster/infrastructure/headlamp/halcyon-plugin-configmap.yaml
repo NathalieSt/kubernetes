@@ -12,61 +12,61 @@ data:
       {
         "name": "Pennant",
         "base": "light",
-        "primary": "#30323c",
-        "secondary": "#f2f3f8",
+        "primary": "#643a06",
+        "secondary": "#f4f2fa",
         "text": {
-          "primary": "#30323c"
+          "primary": "#1a1930"
         },
         "link": {
-          "color": "#30323c"
+          "color": "#643a06"
         },
         "background": {
-          "default": "#f2f3f8",
+          "default": "#eeecf6",
           "surface": "#ffffff",
-          "muted": "#f2f3f8"
+          "muted": "#f4f2fa"
         },
         "sidebar": {
           "background": "#ffffff",
-          "color": "#4a4c58",
-          "selectedBackground": "#e4e6ed",
-          "selectedColor": "#21222a",
-          "actionBackground": "#21222a"
+          "color": "#41405c",
+          "selectedBackground": "#fde2c1",
+          "selectedColor": "#573204",
+          "actionBackground": "#f3a650"
         },
         "navbar": {
           "background": "#ffffff",
-          "color": "#30323c"
+          "color": "#1a1930"
         },
-        "radius": 2,
+        "radius": 3,
         "buttonTextTransform": "none"
       },
       {
         "name": "Pennant Dark",
         "base": "dark",
-        "primary": "#f2f3f8",
-        "secondary": "#30323c",
+        "primary": "#f4b26a",
+        "secondary": "#1b1f31",
         "text": {
-          "primary": "#f2f3f8"
+          "primary": "#e8e8f6"
         },
         "link": {
-          "color": "#f2f3f8"
+          "color": "#f4b26a"
         },
         "background": {
-          "default": "#15171d",
-          "surface": "#21222a",
-          "muted": "#30323c"
+          "default": "#04050a",
+          "surface": "#141726",
+          "muted": "#1b1f31"
         },
         "sidebar": {
-          "background": "#21222a",
-          "color": "#d1d4dd",
-          "selectedBackground": "#4a4c58",
-          "selectedColor": "#f9fafd",
-          "actionBackground": "#f9fafd"
+          "background": "#141726",
+          "color": "#adb0cd",
+          "selectedBackground": "#38260f",
+          "selectedColor": "#ffdcb4",
+          "actionBackground": "#f4b26a"
         },
         "navbar": {
-          "background": "#21222a",
-          "color": "#f2f3f8"
+          "background": "#141726",
+          "color": "#e8e8f6"
         },
-        "radius": 2,
+        "radius": 3,
         "buttonTextTransform": "none"
       }
     ];
